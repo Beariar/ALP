@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "religion-in-axria",
+  "setting": "Axria",
+  "language": "en",
+  "audience": "players",
+  "ruleset": "D&D 5th Edition",
+  "title": "Religion in Axria",
+  "subtitle": "The Six Traditions of Faith",
+  "introduction": [
+    "Religion in Axria is not defined solely by the gods one worships, but also by the manner in which one approaches the divine. Throughout the world, mortals honor deities through prayer, service, sacrifice, courage, discipline, and countless other expressions of faith.",
+    "Although the gods differ in their domains, origins, values, and divine purposes, their worshippers are commonly connected through six major religious traditions. Each tradition represents a different understanding of faith and how it should manifest in mortal life."
+  ],
+  "godsAndReligiousTraditions": {
+    "title": "Gods and Religious Traditions",
+    "paragraphs": [
+      "A religious tradition is not a pantheon, nor is it dedicated to a single deity. Instead, it represents a philosophy through which mortals express their devotion to the gods.",
+      "Two individuals worshipping the same deity may belong to entirely different religious traditions. Likewise, two individuals worshipping different deities may find themselves united by a shared understanding of faith.",
+      "A warrior devoted to a god of war and a healer devoted to a goddess of life may both follow the Radiant Presence, believing that their actions should inspire others. Meanwhile, another follower of that same god of war may belong to the Humble Code, believing that strength should be exercised with restraint.",
+      "For this reason, religious traditions often connect people across cultures, kingdoms, races, and pantheons. Shared devotion to a particular deity can likewise unite followers of different traditions.",
+      "Neither form of religious affiliation necessarily excludes the other."
+    ]
+  },
+  "chapelsAndPlacesOfWorship": {
+    "title": "Chapels and Places of Worship",
+    "paragraphs": [
+      "Unlike temples dedicated to a particular deity, many chapels in Axria are associated primarily with a religious tradition. Such chapels may contain sacred monoliths, statues, relics, symbols, and altars dedicated to numerous gods.",
+      "The appearance, customs, ceremonies, and atmosphere of a chapel are largely influenced by its tradition rather than by the individual deities represented within it.",
+      "A chapel of the Radiant Presence may celebrate the gods through grandeur, light, and heroic imagery, while a chapel of the Humble Code may honor those very same gods through simplicity, privacy, and quiet contemplation.",
+      "Visitors are not necessarily expected to belong to the tradition of the chapel they enter."
+    ]
+  },
+  "traditionsOverview": {
+    "title": "The Six Traditions",
+    "introduction": "Each tradition emphasizes a particular virtue and encourages its followers to express their faith accordingly.",
+    "conclusion": "All six traditions recognize the importance of the divine. They differ primarily in what they consider the greatest expression of devotion.",
+    "comparisonColumns": [
+      {
+        "label": "Religious Tradition",
+        "field": "name"
+      },
+      {
+        "label": "Principal Virtue",
+        "field": "principalVirtue"
+      },
+      {
+        "label": "Expression of Faith",
+        "field": "religiousObligation"
+      }
+    ]
+  },
+  "traditions": [
+    {
+      "id": "radiant-presence",
+      "name": "The Radiant Presence",
+      "subtitle": "Faith through inspiration.",
+      "principalVirtue": "Inspiration",
+      "religiousObligation": "Embody the greatness of the divine.",
+      "description": [
+        "The Radiant Presence teaches that the greatness of the gods should be reflected in the lives of their followers. Courage, beauty, excellence, charisma, and heroic deeds are considered worthy expressions of divine devotion.",
+        "Its followers strive to become examples for others. A remarkable achievement, an act of bravery, or a display of divine power may inspire others to overcome their fears and pursue greater things.",
+        "Priests of the Radiant Presence are often recognizable by their splendid attire, polished armor, elaborate religious symbols, and confident presence. Their chapels are typically bright and majestic, decorated with banners, heroic statues, stained glass, and golden ornaments."
+      ],
+      "commonFollowers": [
+        "Heroes",
+        "Soldiers",
+        "Paladins",
+        "Nobles",
+        "Performers",
+        "Those who aspire to inspire others"
+      ],
+      "commonPractices": [
+        "Public blessings",
+        "Heroic oaths",
+        "Ceremonial processions",
+        "Celebrations of great deeds",
+        "Blessings before battle"
+      ],
+      "exemplaryFollower": "A knight who stands before a frightened army, displaying the courage granted by their faith and inspiring others to stand alongside them.",
+      "religiousSaying": "Stand tall. Let the gods see you become greater than your fear.",
+      "examples": {
+        "fireDeityInterpretation": "Fire is courage, brilliance, and the glory that inspires others.",
+        "fighter": "A renowned champion who inspires others through bravery."
+      }
+    },
+    {
+      "id": "humble-code",
+      "name": "The Humble Code",
+      "subtitle": "Faith through restraint.",
+      "principalVirtue": "Trust",
+      "religiousObligation": "Exercise divine gifts with restraint.",
+      "description": [
+        "The Humble Code teaches that greatness need not be displayed to possess value. Strength, wealth, beauty, magical ability, and divine authority are gifts that must be exercised responsibly.",
+        "Its followers believe that a person should be judged by their actions rather than by the power or possessions they display. Modesty, discretion, trustworthiness, and respect for one's promises are highly valued.",
+        "Priests of the Humble Code often wear modest clothing, cloaks, veils, or covered religious ornaments. Their chapels tend to be quiet and understated, offering places for contemplation, private prayer, confession, and the making of sacred promises."
+      ],
+      "commonFollowers": [
+        "Confessors",
+        "Scholars",
+        "Mages",
+        "Judges",
+        "Oath-bound warriors",
+        "Discreet protectors",
+        "Those entrusted with great responsibility"
+      ],
+      "commonPractices": [
+        "Private prayer",
+        "Confession",
+        "Sacred oaths",
+        "Quiet acts of charity",
+        "Discreet blessings"
+      ],
+      "exemplaryFollower": "A powerful mage who protects a settlement without seeking recognition, choosing to live modestly despite possessing extraordinary abilities.",
+      "religiousSaying": "Power does not become holy when it is shown. It becomes holy when it is restrained.",
+      "examples": {
+        "fireDeityInterpretation": "Fire is power that must be controlled and used responsibly.",
+        "fighter": "A quiet veteran who conceals their exceptional abilities."
+      }
+    },
+    {
+      "id": "total-devotion",
+      "name": "The Total Devotion",
+      "subtitle": "Faith through sacrifice.",
+      "principalVirtue": "Devotion",
+      "religiousObligation": "Demonstrate faith through sacrifice.",
+      "description": [
+        "The Total Devotion teaches that genuine understanding and closeness to the divine require commitment. Its followers demonstrate the sincerity of their faith through vows, offerings, discipline, and the willingness to surrender something of personal value.",
+        "Sacrifice may take many forms. A follower might abandon wealth, surrender comfort, undertake a difficult pilgrimage, observe a period of silence, or dedicate years of their life to a sacred purpose.",
+        "Its priests are often associated with prophecy, penitence, spiritual guidance, and the pursuit of divine truth. Blindfolds are particularly recognizable among its clergy, symbolizing the search for understanding beyond ordinary sight.",
+        "Their chapels are generally solemn and quiet, filled with candles, incense, ritual bells, and spaces for meditation and prayer."
+      ],
+      "commonFollowers": [
+        "Pilgrims",
+        "Prophets",
+        "Penitents",
+        "Seekers of wisdom",
+        "Individuals searching for answers beyond mortal understanding"
+      ],
+      "commonPractices": [
+        "Fasting",
+        "Sacred vows",
+        "Offerings",
+        "Blindfolded prayer",
+        "Pilgrimages",
+        "Acts of penitence"
+      ],
+      "exemplaryFollower": "A scholar who relinquishes a life of comfort and prestige to undertake a demanding pilgrimage in pursuit of divine wisdom.",
+      "religiousSaying": "You ask for truth. What will you give up so that truth may enter?",
+      "examples": {
+        "fireDeityInterpretation": "Fire is purification, sacrifice, and transformation.",
+        "fighter": "A warrior who surrendered their former life to pursue a sacred purpose."
+      }
+    },
+    {
+      "id": "hearth-of-chapel",
+      "name": "The Hearth of Chapel",
+      "subtitle": "Faith through service.",
+      "principalVirtue": "Service",
+      "religiousObligation": "Preserve faith through everyday care.",
+      "description": [
+        "The Hearth of Chapel teaches that the presence of the divine is maintained through continuous care. A sacred place remains meaningful not merely because it was once blessed, but because generations of faithful individuals continue to preserve it.",
+        "Its followers honor the gods through everyday acts of kindness, responsibility, healing, protection, and service. Feeding the hungry, tending to the sick, maintaining a shrine, or welcoming a traveler may be considered acts of devotion.",
+        "Priests of the Hearth are commonly found among local communities, where they serve as caretakers, healers, teachers, and spiritual guides.",
+        "Their chapels are welcoming and well maintained, often containing gardens, candles, food stores, healing beds, and places for travelers to rest."
+      ],
+      "commonFollowers": [
+        "Farmers",
+        "Healers",
+        "Families",
+        "Artisans",
+        "Caretakers",
+        "Teachers",
+        "Those who serve their communities"
+      ],
+      "commonPractices": [
+        "Morning prayers",
+        "Lighting sacred candles",
+        "Blessing meals",
+        "Tending shrines",
+        "Healing the sick",
+        "Offering hospitality"
+      ],
+      "exemplaryFollower": "A village priestess who maintains the local chapel, cares for the sick, teaches children, and ensures that no traveler is turned away in need.",
+      "religiousSaying": "The gods are not absent. Someone must simply keep the door open.",
+      "examples": {
+        "fireDeityInterpretation": "Fire is warmth, protection, and the sacred flame that sustains a home.",
+        "fighter": "A village protector who considers defending ordinary people an act of worship."
+      }
+    },
+    {
+      "id": "inevitable-order",
+      "name": "The Inevitable Order",
+      "subtitle": "Faith through responsibility.",
+      "principalVirtue": "Responsibility",
+      "religiousObligation": "Uphold the order of existence.",
+      "description": [
+        "The Inevitable Order teaches that existence follows a divine order. All things have their beginnings, their purposes, their consequences, and eventually their endings.",
+        "Its followers honor the gods by fulfilling their responsibilities, respecting natural cycles, honoring agreements, preserving justice, and accepting the consequences of their actions.",
+        "Priests of the Inevitable Order commonly serve as witnesses to sacred agreements, religious judges, archivists, and keepers of important records. Among its best-known institutions is the Mortuary Office, responsible for many religious matters concerning death, burial, inheritance, and the passage of souls.",
+        "Their chapels often resemble a combination of places of worship, courts, archives, and ceremonial halls. Sacred inscriptions, ledgers, seals, dark stone, and formal religious ornaments are common features."
+      ],
+      "commonFollowers": [
+        "Judges",
+        "Officials",
+        "Merchants",
+        "Nobles",
+        "Scholars",
+        "Those responsible for upholding laws or traditions"
+      ],
+      "commonPractices": [
+        "Witnessing contracts",
+        "Recording significant events",
+        "Sacred judgments",
+        "Funeral ceremonies",
+        "Observances of natural cycles"
+      ],
+      "exemplaryFollower": "A judge who refuses to grant special treatment to a powerful noble, believing that neither wealth nor authority excuses an individual from the consequences of their actions.",
+      "religiousSaying": "Everything has its rightful place. Even the gods honor what must come to pass.",
+      "examples": {
+        "fireDeityInterpretation": "Fire is part of the natural cycle of destruction, renewal, and rightful endings.",
+        "fighter": "A sworn guardian who upholds justice and sacred agreements."
+      }
+    },
+    {
+      "id": "souls-crusade",
+      "name": "The Soul's Crusade",
+      "subtitle": "Faith through conviction.",
+      "principalVirtue": "Conviction",
+      "religiousObligation": "Spread faith among mortals.",
+      "description": [
+        "The Soul's Crusade teaches that faith should never remain passive. Those who have discovered the divine are encouraged to share their understanding with others and strengthen the connection between mortals and the gods.",
+        "Its followers travel beyond their communities, bringing religious teachings, celebrations, guidance, and sacred knowledge to distant lands. Their purpose is not necessarily to promote a particular deity, but to help others discover a meaningful relationship with the divine.",
+        "A crusade need not involve a sword. Many followers pursue their sacred mission through generosity, education, diplomacy, love, music, or celebration. Others take up arms in defense of worship or participate in militant religious campaigns.",
+        "Some more zealous followers believe that force may be justified in spreading faith, a position that has contributed to the tradition's controversial reputation.",
+        "Their chapels are often lively and impressive, containing religious banners, ceremonial armor, maps, gathering halls, and accommodations for traveling priests and pilgrims."
+      ],
+      "commonFollowers": [
+        "Missionaries",
+        "Travelers",
+        "Religious warriors",
+        "Diplomats",
+        "Converts",
+        "Preachers",
+        "Individuals seeking a greater purpose"
+      ],
+      "commonPractices": [
+        "Missionary journeys",
+        "Public sermons",
+        "Religious festivals",
+        "Welcoming new believers",
+        "Pilgrimages",
+        "Sacred crusading oaths"
+      ],
+      "exemplaryFollower": "A traveling priestess who visits distant settlements, sharing stories of the gods, organizing celebrations, and helping individuals discover a deity whose teachings resonate with them.",
+      "religiousSaying": "Through love where we may, through steel where we must, but never through indifference.",
+      "examples": {
+        "fireDeityInterpretation": "Fire is the sacred flame of faith, carried from one soul to another.",
+        "fighter": "A traveling knight who spreads faith wherever their journey takes them."
+      }
+    }
+  ],
+  "faithInPractice": {
+    "title": "Faith in Practice",
+    "paragraphs": [
+      "The differences between the six traditions are often most apparent when their followers worship the same deity.",
+      "Consider a god whose divine domain is fire."
+    ],
+    "deityDomain": "Fire",
+    "interpretationField": "examples.fireDeityInterpretation",
+    "conclusion": "Each interpretation honors the same deity, yet each emphasizes a different aspect of its divine nature."
+  },
+  "relationshipsBetweenTraditions": {
+    "title": "Relationships Between Traditions",
+    "introduction": "The six traditions share a recognition of the gods and the importance of faith in mortal existence. Their differences do not necessarily make them enemies, although disagreements concerning religious customs and responsibilities are common.",
+    "comparisons": [
+      {
+        "traditionIds": [
+          "radiant-presence",
+          "humble-code"
+        ],
+        "title": "The Radiant Presence and the Humble Code",
+        "description": "These traditions differ in how divine greatness should be expressed. One encourages its visible manifestation, while the other emphasizes restraint and humility."
+      },
+      {
+        "traditionIds": [
+          "total-devotion",
+          "inevitable-order"
+        ],
+        "title": "The Total Devotion and the Inevitable Order",
+        "description": "These traditions place great importance on commitment and responsibility. One emphasizes personal sacrifice in pursuit of divine truth, while the other emphasizes obligations, justice, and the consequences of mortal actions."
+      },
+      {
+        "traditionIds": [
+          "hearth-of-chapel",
+          "souls-crusade"
+        ],
+        "title": "The Hearth of Chapel and the Soul's Crusade",
+        "description": "Both seek to preserve the relationship between mortals and the divine. The Hearth maintains faith within communities, while the Soul's Crusade seeks to establish and strengthen it beyond them."
+      },
+      {
+        "traditionIds": [
+          "radiant-presence",
+          "souls-crusade"
+        ],
+        "title": "The Radiant Presence and the Soul's Crusade",
+        "description": "Both are often associated with charismatic individuals, impressive ceremonies, and public displays of faith. However, the Radiant Presence seeks to inspire others through example, while the Soul's Crusade actively seeks to bring others closer to the gods."
+      }
+    ],
+    "conclusion": "Followers of different traditions may worship together, cooperate in religious matters, and participate in one another's ceremonies."
+  },
+  "religionAndYourCharacter": {
+    "title": "Religion and Your Character",
+    "paragraphs": [
+      "When creating a character from Axria, consider not only which deity or deities your character honors, but also how your character understands faith.",
+      "You do not need to be a cleric, paladin, or member of the clergy to follow a religious tradition. A fighter, wizard, rogue, merchant, or ordinary farmer may express their beliefs through the same principles."
+    ],
+    "questionsIntroduction": "When determining your character's religious affiliation, consider the following questions:",
+    "characterQuestions": [
+      "Which gods does your character honor, and why?",
+      "Does your character identify with one of the six religious traditions?",
+      "Was your character raised within a particular tradition, or did they discover it later in life?",
+      "How does your character demonstrate their faith?",
+      "Does your character agree with every teaching of their tradition?",
+      "How does your character perceive followers of other traditions?",
+      "Would your character's beliefs remain unchanged if challenged by hardship or divine intervention?"
+    ],
+    "principles": [
+      "Your deity represents whom you honor.",
+      "Your religious tradition represents how you honor them.",
+      "Your actions represent how faithfully you live by those beliefs."
+    ],
+    "religiousAffiliationAndCharacterClass": {
+      "title": "Religious Affiliation and Character Class",
+      "paragraphs": [
+        "Religious traditions are separate from character classes, subclasses, divine domains, and sacred oaths.",
+        "A cleric of the Radiant Presence and a cleric of the Humble Code may serve the same deity and possess similar divine abilities while expressing their faith in very different ways.",
+        "Likewise, a paladin of the Soul's Crusade may share more religious convictions with a bard of the same tradition than with another paladin belonging to the Inevitable Order.",
+        "A religious tradition primarily provides a foundation for your character's beliefs, personality, customs, relationships, and roleplaying."
+      ],
+      "mechanicalEffects": {
+        "grantsBonuses": false,
+        "imposesClassRestrictions": false,
+        "imposesAlignmentRestrictions": false,
+        "grantsFeatsOrAbilities": false
+      },
+      "fighterExamples": {
+        "title": "One Class, Six Traditions",
+        "introduction": "Even all six characters in a party could be fighters, yet each could express a completely different religious philosophy.",
+        "exampleField": "examples.fighter"
+      }
+    }
+  },
+  "contentNotes": {
+    "exampleCharacters": "Illustrative character archetypes, not named canonical figures.",
+    "scope": "Player-facing setting lore and roleplaying guidance; no DM-only analysis or mechanical additions."
+  }
+}
