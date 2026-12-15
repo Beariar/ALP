@@ -266,14 +266,17 @@ Aralia-Al'Nari|Empty|Aralia Al'Nari||None|empty|empty|empty|empty|empty|empty|em
 Oatis-Field|Remeslo|Oatis Field||None|None|empty|empty|empty|empty|empty|Živý|empty|Farmar|O tejto postave sa toho veľa nevie|empty
 Peater-Fields|Remeslo|Peater Fields||None|None|empty|empty|empty|empty|empty|Živý|empty|Farmár|O tejto postave sa toho veľa nevie|empty
 Ryen-Field|Remeslo|Ryen Fields||None|None|empty|empty|empty|empty|empty|Živý|empty|Farmár|O tejto postave sa toho veľa nevie|empty
-Cronika-Fields|Znalec|Cronika Fields||None|None|empty|empty|empty|empty|empty|Živý|Jäger?|Farmarka, Lovec skupiny 595|O tejto postave sa toho veľa nevie|empty
+Cronika-Fields|Znalec|Cronika Fields||None|None|empty|empty|empty|empty|empty|Živý|Jäger|Farmarka, Lovec skupiny 595|O tejto postave sa toho veľa nevie|empty
 Jeniva-Rakh`Vezhof||Jeniva Rakh`Vezhof||None|None|empty|empty|empty|empty|empty|Živý|empty|Headhunter|O tejto postave sa toho veľa nevie|empty
-Bonifac-Mikleš|Bohovia|Bonifac Mikleš||None|None|empty|empty|empty|empty|empty|Živý|empty|High Priest of The Humble Code|O tejto postave sa toho veľa nevie|empty
-Markus-Renta||Markus Renta||None|None|empty|empty|empty|empty|empty|Živý|empty|High Priest of The Total Devotion  |O tejto postave sa toho veľa nevie|empty
-Edimia-Gygar|Bohovia|Edimia Gygar||None|None|empty|empty|empty|empty|empty|Živý|empty|High Priestess of The Inevitable Order|O tejto postave sa toho veľa nevie|empty
-Eleanor-Augeht|Bohovia|Eleanor Augeht||None|None|empty|empty|empty|empty|empty|Živý|empty|High Priestess of The Total Devotion  |O tejto postave sa toho veľa nevie|empty
-Pavria-Rhei'aou|Bohovia|Pavria Rhei'aou||None|None|empty|empty|empty|empty|empty|Živý|empty|High Priestess of The Hearth of Chapel   |O tejto postave sa toho veľa nevie|empty
-Orgar-Brakfi||Orgar Brakfi||None|None|empty|empty|empty|empty|empty|Živý|empty|Chieftan Gramište|O tejto postave sa toho veľa nevie|empty
+Bonifac-Mikleš_1|Bohovia, Akademia|Bonifac Mikleš||None|None|Human|Cleric|Chladohrad|Davian|36|Živý||Lovec skupiny 735, High Priest of The Humble Code||
+Stelia-Miklešova|Bohovia, Žold|Stelia Miklešova||None|None|Human|Monk|Chladohrad|Davian|33|Živá||Lovec skupiny 735, High Priestess of The Radiant Presence||
+Zilvea-Nakiel|Bohovia|Zilvea-Nakiel||None|None|Half-Elf|Cleric|Juhiera|Rohan/Zervon|68|Živá||High Priestess of The Radiant Presence|None|None
+Markus-Renta|Bohovia|Markus Renta||None|None|Human|Cleric|Severana|Thelvus|42|Živý||High Priest of The Total Devotion  |O tejto postave sa toho veľa nevie|empty
+Edimia-Gygar|Bohovia|Edimia Gygar||None|None|Human|Cleric|Jazierchat|Zuro|28|Živá||High Priestess of The Inevitable Order|O tejto postave sa toho veľa nevie|empty
+Eleanor-Augeht|Bohovia|Eleanor Augeht||None|None|Human|Paladin|Pieskostan|Drercur|35|Živá||High Priestess of The Total Devotion  |O tejto postave sa toho veľa nevie|empty
+Pavria-Rhei'aou|Bohovia|Pavria Rhei'aou||None|None|Elf|Sorcerer|Lesohaj|Elevarur|276|Živá||High Priestess of The Hearth of Chapel   |O tejto postave sa toho veľa nevie|empty
+Inuga|Bohovia|Inuga||None|None|Goliath|Barbarian|Tmavohmla|Tamyda|34|Živá||||
+Orgar-Brakfi|Bohovia|Orgar Brakfi||None|None|empty|empty|empty|empty|empty|Živý|empty|Chieftan Gramište|O tejto postave sa toho veľa nevie|empty
 Dancia-DeRueox|Mesto|Dancia DeRueox||None|Blue Steel Fury (Dancia DeRuox)|empty|empty|empty|empty|empty|Živý|empty|Kings Guard|O tejto postave sa toho veľa nevie|empty
 Dal'v-Sepet|Mesto|Dal'v Sepet||None|None|Elf|Vampire|Tmavohmla|||Živý|Kráľ/Krvokráľ|Kráľ Tmavohmly a okolia|O tejto postave sa toho veľa nevie|Description
 Katharina-Popelova|Bohovia|Katharina Popelova||None|None|Human|empty|empty|empty|33|Živá|empty|High Priestess of The Soul's Crusade |O tejto postave sa toho veľa nevie|empty
@@ -335,9 +338,6 @@ Mojmir-Fields|Remeslo|Mojmir Fields||Nie je to veľa, ale je to poctivá práca.
 Dominique of Garramone||Dominique of Garramone|||None|Elf|Vampire|Garramone|??? |??? |Živý|Barvein|||
 Verol of Garramone||Verol of Garramone|||None|Elf|Vampire|Garramone|??? |??? |Mŕtvy|Barvein||Počas osláv 500 narodením kráľa Loriana Rueox Jazierchatu, Verol hľadal a neskôr aj zaútočil na Page, ako divoké zviera jej hrýzol do hrdla a nechcel pustiť. Odhodil aj Hekdora ale Maximus Verola odtrhol a praskol jeho lebku. Telo potom nechal profesionálovi, Vladislavovi Marinovičovi, na zlikvidovanie.|
 Cécile Bornasova_Hidden|Akademia, Expert|Cécile Bornasova|||None|Half-Elf|Sorcerer|Tmavohmla|Ralogolor|36|Živá||||
-Bonifac-Mikleš_1|Bohovia, Akademia|Bonifac Mikleš|||None|Human|Cleric|Chladohrad|Davian|36|Živý||Lovec skupiny 715, High Priestess of The Humble Code||
-Stelia-Miklešova|Bohovia, Žold|Stelia Miklešova|||None|Human|Monk|Chladohrad|Davian|33|Živá||Lovec skupiny 715, High Priestess of The Radiant Presence||
-Zilvea-Nakiel|Bohovia|Zilvea-Nakiel|||None|None|None|None|None|68|Živá|None|None|None|None
 Bohdan Troskožiar|None|Bohdan Troskožiar|||||||||||||
 Captain Brumila Kameňová||Captain Brumila Kameňová||||Dwarf|||||||||
 Cleraxon||Cleraxon||||Warforge|||||||||
