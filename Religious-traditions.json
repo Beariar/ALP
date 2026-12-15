@@ -27,7 +27,8 @@
       "Unlike temples dedicated to a particular deity, many chapels in Axria are associated primarily with a religious tradition. Such chapels may contain sacred monoliths, statues, relics, symbols, and altars dedicated to numerous gods.",
       "The appearance, customs, ceremonies, and atmosphere of a chapel are largely influenced by its tradition rather than by the individual deities represented within it.",
       "A chapel of the Radiant Presence may celebrate the gods through grandeur, light, and heroic imagery, while a chapel of the Humble Code may honor those very same gods through simplicity, privacy, and quiet contemplation.",
-      "Visitors are not necessarily expected to belong to the tradition of the chapel they enter."
+      "Visitors are not necessarily expected to belong to the tradition of the chapel they enter.",
+      "Only exception is the tradition of The Hearth of Chapel which if the owner of the temple allows any other tradition to serve there OR takes care of ther temples/chapels."
     ]
   },
   "traditionsOverview": {
@@ -311,7 +312,7 @@
   "religionAndYourCharacter": {
     "title": "Religion and Your Character",
     "paragraphs": [
-      "When creating a character from Axria, consider not only which deity or deities your character honors, but also how your character understands faith.",
+      "When creating a character from Axria, this is purely optional but if you want, consider not only which deity or deities your character honors, but also how your character understands faith.",
       "You do not need to be a cleric, paladin, or member of the clergy to follow a religious tradition. A fighter, wizard, rogue, merchant, or ordinary farmer may express their beliefs through the same principles."
     ],
     "questionsIntroduction": "When determining your character's religious affiliation, consider the following questions:",
