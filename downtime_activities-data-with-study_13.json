@@ -3195,7 +3195,8 @@
         "requiresInstructor": true,
         "learnableOptions": [
           "Language",
-          "Tool proficiency"
+          "Tool proficiency",
+          "Axria Weapons (if already proff. with all martial weapons)"
         ]
       },
       "complications": {
