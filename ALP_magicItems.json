@@ -1562,6 +1562,44 @@
 				"<b>Alchemical incompatibility:</b> If a specialized antidote is administered to a creature affected by one or more active poisons and none match the antidote’s designated category, the creature makes a DC 15 Constitution saving throw. On failure it takes 2d6 poison damage; on success it takes half as much damage. The original poisons remain active and the antidote is consumed. If the creature has no active poison, the specialized antidote has no effect. If multiple poisons affect the creature and at least one matches the antidote’s category, the antidote neutralizes one compatible poison without reacting with the others. This rule does not apply to general remedies.",
 				"<i>All listed prices are per dose. Poison identification follows Axria’s existing customized tool rules.</i>"
 			]
-		}
+		},
+		{
+	"name": "Energy Drink",
+	"meno": "Energeťák",
+	"image": "https://imgur.com/TM3gCYF.jpg",
+	"source": "ALP",
+	"page": "0",
+	"rarity": "common",
+	"reqAttune": "no",
+	"type": "potion",
+	"bonuses": {
+		"spellAttack": "0",
+		"spellSaveDc": "0",
+		"weaponAttack": "0",
+		"abilityScores": {
+			"str": "0",
+			"dex": "0",
+			"con": "0",
+			"wis": "0",
+			"int": "0",
+			"cha": "0"
+		},
+		"savingThrow": "0"
+	},
+	"spellFocus": "no",
+	"properties": [],
+	"tags": [],
+	"entries": [
+		"This amber-colored alchemical beverage contains a concentrated mixture of caffeine, stimulating herbs, and enchanted sugars. Tiny golden particles continuously swirl within the liquid. Popular among monster hunters, scholars, and overworked artisans, this beverage temporarily suppresses fatigue at the expense of greater exhaustion once its effects wear off.",
+		"<b>Energy Rush</b>",
+		"When you drink this potion, you treat your exhaustion level as one level lower (to a minimum of 0) for 1d4 hours.",
+		"<b>Energy Crash</b>",
+		"When the Energy Rush ends, you treat your exhaustion level as one level higher for 2d4 hours, even if you had no levels of exhaustion when you drank the potion. This effect cannot cause your effective exhaustion level to exceed 5.",
+		"<b>Overstimulation</b>",
+		"Drinking another Energy Drink while either of these effects is active has no effect and does not extend their duration.",
+		"Neither Energy Rush nor Energy Crash alters your actual/underlying exhaustion level. Exhaustion can still be gained or removed normally while either effect is active.",
+		"A bottle of Energy Drink typically costs 50 gp."
+	]
+}
 	]
 }
