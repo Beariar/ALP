@@ -946,8 +946,8 @@
         "Skill",
         "tool-proficiency"
       ],
-      "contentHtml": "You gain proficiency in any combination of three skills or tools of your choice.",
-      "contentText": "You gain proficiency in any combination of three skills or tools of your choice."
+      "contentHtml": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack prproficiency.",
+      "contentText": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack prproficiency."
     },
     {
       "order": 37,
