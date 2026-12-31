@@ -943,11 +943,11 @@
       "abilityScoreIncreases": [],
       "tags": [
         "core",
-        "Skill",
+        "skill",
         "tool-proficiency"
       ],
-      "contentHtml": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack prproficiency.",
-      "contentText": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack prproficiency."
+      "contentHtml": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack proficiency.",
+      "contentText": "You gain proficiency in any combination of three skills or tools of your choice. If you already have proficiency on the specific skill this won't grant expertise to it, you can apply this ony skill where you lack proficiency."
     },
     {
       "order": 37,
