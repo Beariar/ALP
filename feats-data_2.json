@@ -942,7 +942,9 @@
       "requiredClasses": [],
       "abilityScoreIncreases": [],
       "tags": [
-        "core"
+        "core",
+        "Skill",
+        "tool-proficiency"
       ],
       "contentHtml": "You gain proficiency in any combination of three skills or tools of your choice.",
       "contentText": "You gain proficiency in any combination of three skills or tools of your choice."
