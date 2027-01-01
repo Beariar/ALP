@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Lexend Giga' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Sedgwick Ave Display' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+SK:wght@200;300;400&display=swap" rel="stylesheet">
+    <title>Postavy DM</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+            word-wrap: break-word;
+            /* Break long words to prevent overflow */
+            word-break: break-all;
+            /* Break long words that would overflow */
+        }
+
+        th {
+            background-color: #530318;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #fdfdfd;
+        }
+
+        body {
+            font-family: 'Lexend Giga';
+            margin: 0;
+            /* Remove default margin */
+            padding: 0;
+            /* Remove default padding */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            height: auto;
+            /* The body must grow with all character cards. A fixed 100vh height
+               limits position: sticky to only the first viewport of content. */
+            background-image: url(https://github.com/Beariar/ALP/blob/main/WoodBackground.jpg?raw=true);
+            background-attachment: fixed;
+        }
+
+        .HlavnyNadpis,
+        .Controls,
+        .Postava {
+            flex: 0 0 auto;
+        }
+
+        div {
+            width: 55%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            flex-direction: column;
+            background-color: #e0b384;
+            background-image: url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+            background-position: center;
+            background-size: auto;
+            background-repeat: repeat;
+            padding: 10px;
+            border-radius: 12px;
+            border: 3px solid #000000;
+            box-shadow: 10px 10px 5px rgb(0, 0, 0);
+            position: relative;
+
+        }
+
+        div h1 {
+            overflow-wrap: break-word;
+            font-size: 50px;
+            text-align: center;
+        }
+
+        h2 {
+            overflow-wrap: break-word;
+
+            font-size: x-large;
+            color: #040832;
+        }
+
+
+        div h2,
+        div h3,
+        div h4,
+        div h5,
+        div h6 {
+            overflow-wrap: break-word;
+            text-align: left;
+        }
+
+        .button {
+            font-family: 'Lexend Giga';
+            font-size: 16px;
+            cursor: pointer;
+            background-image: linear-gradient(black, #07105C);
+            border: 2px solid #07105C;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button:hover {
+            background-image: linear-gradient(#1d2ec6, black);
+            border: 2px solid #1d2ec6;
+            color: white;
+            /* Add hover effect to the button */
+        }
+
+
+        .MapImage {
+            max-width: 55%;
+            height: auto;
+            display: block;
+            /* To center the image */
+            margin: 0 auto;
+            /* Center the image */
+        }
+
+        /* Specific styles for the div with ID "StaraKrv" */
+        .HlavnyNadpis {
+            border-radius: 36px;
+            border: 6px solid #000000;
+            width: 70%;
+        }
+
+        /* Specific styles for headers (h1, h2, etc.) inside the div with ID "StaraKrv" */
+        .HlavnyNadpis h1,
+        .HlavnyNadpis h2,
+        .HlavnyNadpis h3 {
+            overflow-wrap: break-word;
+            text-align: center;
+            font-size: 60px;
+        }
+
+        #Recept {
+            /*text-align: center;
+    font-style: bold;
+    font-size: smaller;*/
+            margin: 0 auto;
+
+            margin-bottom: 15px;
+
+            /*background-color: transparent;
+    background-image: none;*/
+            box-shadow: 5px 5px 2px rgb(0, 0, 0);
+            border: 2px solid #000000;
+            width: 80%;
+        }
+
+        section {
+            font-family: 'Sedgwick Ave Display';
+            font-size: x-large;
+            color: #040832;
+        }
+
+        section a {
+            font-family: 'Lexend Giga';
+            font-size: large;
+            font-style: bold;
+        }
+
+        hr {
+            height: 2px;
+            border-width: 0;
+            color: #040832;
+            background-color: #040832
+        }
+
+        .wide-mode {}
+
+        /* Narrow-mode class for portrait */
+        .narrow-mode {
+            width: 95%;
+            /* The style to be applied in portrait mode */
+            border-radius: 0px;
+            border: 3px solid #000000;
+            box-shadow: none;
+            margin-top: 3px;
+            margin-bottom: 3px;
+        }
+
+
+        .Controls {
+            position: sticky;
+            top: 10px;
+            z-index: 30;
+            display: block;
+            width: 55%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 0;
+            /* Keep the outer <details> from becoming a clipping/scroll container.
+           Scrolling belongs only to .control-panel-body below. */
+            overflow: visible;
+            border: 3px solid #000000;
+            border-radius: 12px;
+            background-color: #e0b384;
+            background-image: url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+            background-position: center;
+            background-size: auto;
+            background-repeat: repeat;
+            box-shadow: 10px 10px 5px rgb(0, 0, 0);
+        }
+
+        .control-summary {
+            box-sizing: border-box;
+            list-style: none;
+            cursor: pointer;
+            display: block;
+            min-height: 54px;
+            padding: 0;
+            font-family: 'Lexend Giga';
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #140b07;
+            background: rgba(255, 248, 227, 0.36);
+            border-radius: 9px 9px 0 0;
+            border-bottom: 2px solid rgba(83, 3, 24, 0.28);
+        }
+
+        .control-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .control-summary::marker {
+            content: "";
+        }
+
+        .control-summary-content {
+            box-sizing: border-box;
+            min-height: 54px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+        }
+
+        .control-summary-content::before {
+            content: "−";
+            width: 28px;
+            height: 28px;
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 auto;
+            border-radius: 999px;
+            color: #ffffff;
+            background-image: linear-gradient(#090909, #07105C);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .Controls:not([open]) .control-summary-content::before {
+            content: "+";
+        }
+
+        .Controls:not([open]) .control-summary {
+            border-bottom-color: transparent;
+            border-radius: 9px;
+        }
+
+        .control-summary-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-summary-meta {
+            color: #5c4638;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 0.9rem;
+            letter-spacing: normal;
+            text-transform: none;
+            text-align: right;
+        }
+
+        .control-panel-body {
+            display: block;
+            max-height: min(66vh, 640px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 10px;
+            scrollbar-width: thin;
+        }
+
+        .Controls:not([open]) .control-panel-body {
+            display: none;
+        }
+
+        .controls-layout {
+            display: flex;
+            flex-direction: row;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .Controls label {
+            font-weight: bold;
+            color: #040832;
+        }
+
+        .Controls input,
+        .Controls select {
+            font-family: 'Lexend Giga';
+            font-size: 14px;
+            padding: 9px;
+            border: 2px solid #040832;
+            border-radius: 8px;
+            background-color: #fdfdfd;
+            max-width: 100%;
+        }
+
+        .Controls input {
+            min-width: 240px;
+            flex: 1 1 260px;
+        }
+
+        .Controls select {
+            flex: 0 1 210px;
+        }
+
+        #resultCount {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: #040832;
+        }
+
+        .Controls.narrow-mode {
+            width: 95%;
+            top: 0;
+            border-radius: 0;
+            box-shadow: none;
+            margin-top: 3px;
+            margin-bottom: 3px;
+        }
+
+        .Controls.narrow-mode .control-panel-body {
+            max-height: 72vh;
+        }
+
+        .Controls.narrow-mode .control-summary {
+            align-items: flex-start;
+        }
+
+        .Controls.narrow-mode .control-summary-meta {
+            display: none;
+        }
+
+        .Controls.narrow-mode input,
+        .Controls.narrow-mode select,
+        .Controls.narrow-mode button {
+            flex: 1 1 100%;
+        }
+
+
+        .Postava::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .character-portrait {
+            width: 33%;
+            float: left;
+            display: block;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin-right: 10px;
+            border-radius: 8px;
+            background: #1b120c;
+            box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .character-portrait img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: inherit;
+            transition: filter 220ms ease, transform 220ms ease;
+        }
+
+        .portrait--living img {
+            filter: none;
+        }
+
+        .portrait--departed img {
+            /* The image itself is only partly aged. The strongest effect comes from the radial overlay below. */
+            filter: sepia(55%) saturate(58%) grayscale(18%) contrast(1.08) brightness(0.9);
+        }
+
+        .portrait--departed::before,
+        .portrait--departed::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .portrait--departed::before {
+            /* Circular edge ageing: center stays more colorful, edges become old parchment / shadow. */
+            background:
+                radial-gradient(circle at 50% 43%,
+                    rgba(255, 245, 220, 0) 0%,
+                    rgba(255, 245, 220, 0.03) 34%,
+                    rgba(132, 82, 36, 0.28) 63%,
+                    rgba(38, 25, 18, 0.82) 100%);
+            mix-blend-mode: multiply;
+        }
+
+        .portrait--departed::after {
+            /* Cold desaturation haze + subtle inner frame for a memorial / gone feeling. */
+            background:
+                radial-gradient(circle at 50% 45%,
+                    rgba(255, 255, 255, 0.06) 0%,
+                    rgba(255, 255, 255, 0.015) 38%,
+                    rgba(18, 16, 22, 0.22) 73%,
+                    rgba(0, 0, 0, 0.55) 100%),
+                linear-gradient(135deg,
+                    rgba(255, 236, 190, 0.12),
+                    rgba(47, 30, 24, 0.28));
+            box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.72);
+        }
+
+        .Postava.narrow-mode .character-portrait {
+            width: 38%;
+            max-width: 230px;
+        }
+
+        .character-quote {
+            /*margin: -4px 0 12px 0;
+        padding: 4px 8px;*/
+            font-family: 'Playwrite SK', cursive;
+            font-style: italic;
+            /* font-size: 1.55rem;
+        line-height: 1.25;
+        text-align: center;
+        color: #530318;
+        overflow-wrap: break-word;
+        text-shadow: 1px 1px 0 rgba(255, 236, 190, 0.55);*/
+        }
+
+        .Postava.narrow-mode .character-quote {
+            /*font-size: 1.3rem;*/
+            text-align: left;
+        }
+
+        .character-music-button {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid #040832;
+            background-image: linear-gradient(#fff2c8, #a86a39);
+            color: #040832;
+            font-family: 'Lexend Giga';
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .character-music-button:hover {
+            background-image: linear-gradient(#fff7de, #530318);
+            border-color: #530318;
+            color: white;
+        }
+
+        .music-player-sticky {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 999;
+            box-sizing: border-box;
+            width: min(430px, calc(100vw - 36px));
+            padding: 12px;
+            border: 3px solid #040832;
+            border-radius: 14px;
+            background-color: #e0b384;
+            background-image: url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+            background-position: center;
+            background-size: auto;
+            background-repeat: repeat;
+            box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.65);
+            color: #040832;
+        }
+
+        .music-player-sticky[hidden] {
+            display: none !important;
+        }
+
+        .music-player-title {
+            display: block;
+            margin-right: 94px;
+            font-weight: bold;
+            overflow-wrap: break-word;
+        }
+
+        .music-player-subtitle,
+        .music-player-queue {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.78rem;
+            color: #530318;
+            overflow-wrap: break-word;
+        }
+
+        .music-player-sticky audio {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .music-player-actions {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .music-player-action-button {
+            font-family: 'Lexend Giga';
+            font-size: 0.78rem;
+            cursor: pointer;
+            background-image: linear-gradient(black, #07105C);
+            border: 2px solid #07105C;
+            color: white;
+            border-radius: 8px;
+            padding: 7px 10px;
+            text-align: center;
+        }
+
+        .music-player-action-button[hidden] {
+            display: none !important;
+        }
+
+        .Postava.narrow-mode .character-music-button {
+            width: 38px;
+            height: 38px;
+            top: 8px;
+            right: 8px;
+            font-size: 20px;
+        }
+        /* Player-publication audit. Kept separate from the normal character cards. */
+        #comparisonOverview[hidden], #comparisonToggle[hidden], #comparisonFilters[hidden] { display: none !important; }
+        .comparison-panel {
+            box-sizing: border-box;
+            width: min(96%, 1280px);
+            padding: clamp(12px, 2vw, 22px);
+            margin: 10px 0 30px;
+            border: 3px solid #21150f;
+            border-radius: 12px;
+            background: #f5e5c7;
+            box-shadow: 7px 7px 10px rgba(0,0,0,.5);
+            color: #281c17;
+            font: 15px/1.45 system-ui, sans-serif;
+        }
+        .comparison-panel h2 { margin: 0 0 4px; font: bold 1.5rem Georgia, serif; color: #530318; }
+        .comparison-panel p { margin: 4px 0; overflow-wrap: anywhere; }
+        .comparison-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+        .comparison-panel button { cursor: pointer; font: inherit; }
+        .comparison-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .comparison-refresh { padding: 8px 12px; border: 1px solid #530318; background: #530318; color: #fff; border-radius: 6px; }
+        .comparison-back { padding: 8px 12px; border: 1px solid #816749; background: #fff8eb; color: #38281d; border-radius: 6px; }
+        .comparison-panel button:disabled { opacity: .6; cursor: wait; }
+        .comparison-note { border-left: 3px solid #ad8e61; padding: 6px 10px; margin: 12px 0; color: #58422f; font-size: .88rem; }
+        .comparison-note summary { cursor: pointer; font-weight: 650; }
+        .comparison-filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 14px 0 10px; }
+        .comparison-filter { padding: 9px 11px; background: #fff8eb; border: 1px solid #b9a17c; border-radius: 6px; color: #30221a; }
+        .comparison-filter[aria-pressed="true"] { outline: 2px solid #530318; outline-offset: 1px; border-color: #530318; background: #530318; color: white; }
+        .comparison-filter strong { margin-left: 5px; font-variant-numeric: tabular-nums; }
+        .comparison-filter:hover:not([aria-pressed="true"]) { background: #ecd7ad; color: #30221a; border-color: #9c7640; }
+        .comparison-count { display: block; font-size: .9rem; color: #59473a; margin: 10px 0; }
+        .comparison-list { display: grid; gap: 6px; }
+        .comparison-row {
+            --status-color: #667064;
+            --status-bg: #fdfcf8;
+            border: 1px solid #c8b69b;
+            border-left: 5px solid var(--status-color);
+            background: var(--status-bg);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .comparison-row[data-status="changed"] { --status-color: #a56a11; --status-bg: #fff4d8; }
+        .comparison-row[data-status="dmOnly"] { --status-color: #9c343c; --status-bg: #fce6e3; }
+        .comparison-row[data-status="playerOnly"] { --status-color: #306a9d; --status-bg: #e8f4fd; }
+        .comparison-row[data-status="ambiguous"] { --status-color: #795398; --status-bg: #f1e7fc; }
+        .comparison-row[data-status="same"] { --status-color: #48774c; --status-bg: #eaf5e7; }
+        .comparison-row > summary {
+            box-sizing: border-box;
+            list-style: none;
+            display: grid;
+            grid-template-columns: minmax(170px, 1fr) minmax(140px, .75fr) minmax(180px, 2fr) 18px;
+            gap: 10px;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 12px;
+        }
+        .comparison-row > summary::-webkit-details-marker { display: none; }
+        .comparison-row > summary::after { content: "+"; color: var(--status-color); font-weight: bold; font-size: 1.25rem; text-align: center; }
+        .comparison-row[open] > summary::after { content: "−"; }
+        .comparison-row > summary:hover { background: rgba(0,0,0,.035); }
+        .comparison-row > summary:focus-visible { outline: 2px solid #530318; outline-offset: -3px; }
+        .comparison-name { font-weight: 750; display: block; overflow-wrap: anywhere; }
+        .comparison-key { display: block; color: #65584c; font-size: .76rem; overflow-wrap: anywhere; }
+        .comparison-status { color: var(--status-color); font-size: .87rem; font-weight: 750; }
+        .comparison-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; }
+        .comparison-chip { display: inline-block; font-size: .75rem; font-weight: 650; border: 1px solid; padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+        .comparison-chip.omitted { background: #f9d8d8; color: #8c252c; border-color: #dfabab; }
+        .comparison-chip.changed { background: #ffe4a8; color: #744700; border-color: #e3c278; }
+        .comparison-chip.playerExtra { background: #dcedff; color: #215681; border-color: #a6cceb; }
+        .comparison-details { padding: 10px 12px 14px; border-top: 1px solid #d5c7b1; background: rgba(255,255,255,.55); }
+        .comparison-details h3 { margin: 0 0 10px; font-size: 1rem; }
+        .comparison-details table { table-layout: fixed; width: 100%; font-size: .87rem; }
+        .comparison-details th, .comparison-details td { padding: 7px 9px; border: 1px solid #d8c6a9; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
+        .comparison-details thead th { background: #5b3325; color: white; }
+        .comparison-details th:first-child { width: 20%; }
+        .comparison-details tbody th { background: #efe0c6; color: #39291d; font-weight: 650; }
+        .comparison-details td { background: #fffdf8; white-space: pre-wrap; }
+        .comparison-details td.comparison-empty { color: #8b3737; font-style: italic; background: #fff0ee; }
+        .comparison-details td.comparison-player-changed { background: #fff0cb; }
+        .comparison-details td.comparison-player-extra { background: #e8f4fd; }
+        .comparison-portrait { display: block; width: 86px; max-width: 100%; height: auto; margin: 7px 0 0; border-radius: 4px; }
+        .comparison-message { padding: 12px; border: 1px solid #bda782; border-radius: 6px; background: #fff9ee; overflow-wrap: anywhere; }
+        .comparison-error { border-color: #b55b55; background: #fde7e3; color: #832e2f; }
+        #comparisonToggle[aria-pressed="true"] { border-color: #530318; background-image: linear-gradient(#784022,#530318); }
+        @media (max-width: 720px) {
+            .comparison-panel { width: 98%; padding: 11px; }
+            .comparison-row > summary { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) 18px; gap: 5px 8px; }
+            .comparison-chips { grid-column: 1 / 3; grid-row: 2; }
+            .comparison-row > summary::after { grid-column: 3; grid-row: 1 / 3; }
+            .comparison-details th, .comparison-details td { padding: 5px; font-size: .79rem; }
+            .comparison-details th:first-child { width: 24%; }
+        }
+
+        /* The native card review deliberately inherits the original .Postava
+           layout, portrait treatment, typography and parchment background. */
+        #comparisonCards[hidden], #comparisonViewControls[hidden],
+        #comparisonViewButton[hidden] { display: none !important; }
+        .comparison-native-cards {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
+            margin-bottom: 20px;
+        }
+        .comparison-view-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 0 2px;
+        }
+        .comparison-view-button {
+            border: 1px solid #816749;
+            border-radius: 6px;
+            padding: 8px 12px;
+            background: #fff8eb;
+            color: #38281d;
+            font-weight: 650;
+        }
+        .comparison-view-button[aria-pressed="true"] {
+            background: #530318;
+            color: #fff;
+            border-color: #530318;
+        }
+        .review-card {
+            --review-accent: #507a50;
+            scroll-margin-top: 85px;
+            overflow-wrap: anywhere;
+        }
+        .review-card[data-review-status="changed"] { --review-accent: #a76a0b; border-color: #a76a0b; }
+        .review-card[data-review-status="dmOnly"] {
+            --review-accent: #8d292d;
+            border-color: #8d292d;
+            background-color: #dcaaa4;
+            background-image: linear-gradient(rgba(174,35,46,.24),rgba(174,35,46,.24)),
+                url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+        }
+        .review-card[data-review-status="playerOnly"] {
+            --review-accent: #255f8c;
+            border-color: #255f8c;
+            background-color: #b7c9dc;
+            background-image: linear-gradient(rgba(39,112,185,.22),rgba(39,112,185,.22)),
+                url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+        }
+        .review-card[data-review-status="ambiguous"] {
+            --review-accent: #70418d;
+            border-color: #70418d;
+            background-color: #ceb6d9;
+            background-image: linear-gradient(rgba(113,64,160,.20),rgba(113,64,160,.20)),
+                url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true);
+        }
+        .review-card[data-review-status="same"] { border-color: #426c44; }
+        .review-card h2 { overflow-wrap: anywhere; }
+        .review-card:has(.character-music-button) h2 { padding-right: 45px; }
+        .review-card .character-portrait img { aspect-ratio: auto 2 / 3; }
+        .review-card-status {
+            display: inline-block;
+            margin: 0 0 5px;
+            background: var(--review-accent);
+            color: #fff;
+            border: 1px solid rgba(0,0,0,.2);
+            border-radius: 5px;
+            padding: 4px 8px;
+            font-family: system-ui, sans-serif;
+            font-weight: 750;
+            font-size: .79rem;
+            line-height: 1.25;
+        }
+        .review-card-context {
+            display: block;
+            color: #39291d;
+            font: 600 .85rem/1.45 system-ui, sans-serif;
+            margin: 2px 0 6px;
+        }
+        .review-mark {
+            --review-mark-bg: #ffdf97;
+            --review-mark-ink: #6b4000;
+            --review-mark-border: #b48024;
+            display: inline;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            background: var(--review-mark-bg);
+            color: #23170d;
+            border-left: 3px solid var(--review-mark-border);
+            border-radius: 3px;
+            padding: 2px 4px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+        .review-mark.omitted, .review-long.omitted { --review-mark-bg: #f9c5c6; --review-mark-ink: #84252c; --review-mark-border: #9c343c; }
+        .review-mark.changed, .review-long.changed { --review-mark-bg: #ffdf97; --review-mark-ink: #6b4000; --review-mark-border: #b48024; }
+        .review-mark.playerExtra, .review-long.playerExtra { --review-mark-bg: #cce4fb; --review-mark-ink: #205680; --review-mark-border: #397bb2; }
+        .review-player-value {
+            display: inline;
+            font: 650 .8rem/1.4 system-ui, sans-serif;
+            color: var(--review-mark-ink);
+            overflow-wrap: anywhere;
+        }
+        .review-player-value::before { content: " · "; }
+        .review-extra-line { display: block; margin: 4px 0; }
+        .review-image-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            position: absolute;
+            z-index: 20;
+            top: 43%;
+            left: -12%;
+            width: 124%;
+            transform: rotate(-15deg);
+            font: 800 clamp(.7rem, 1.15vw, 1rem)/1.15 system-ui, sans-serif;
+            letter-spacing: .035em;
+            padding: 8px 14%;
+            background: rgba(130,72,8,.95);
+            border-block: 2px solid rgba(255,255,255,.85);
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,.55);
+            box-shadow: 0 2px 6px #0006;
+            pointer-events: none;
+        }
+        .review-image-marker.omitted, .review-image-marker.dmOnly { background: rgba(142,35,42,.96); }
+        .review-image-marker.playerExtra, .review-image-marker.playerOnly { background: rgba(30,83,133,.96); }
+        .review-image-marker.ambiguous { background: rgba(111,62,143,.96); }
+        .review-image-empty {
+            display: grid;
+            place-items: center;
+            min-height: 180px;
+            aspect-ratio: 2 / 3;
+            background: #44392e;
+            color: #f9e9cf;
+            font: 650 .9rem/1.3 system-ui, sans-serif;
+            text-align: center;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+        .review-image-note {
+            position: absolute;
+            z-index: 21;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 5px;
+            color: #fff;
+            background: rgba(0,0,0,.8);
+            text-align: center;
+            font: 600 .73rem/1.3 system-ui, sans-serif;
+            overflow-wrap: anywhere;
+        }
+        .review-long {
+            background: var(--review-mark-bg);
+            border: 2px solid var(--review-mark-border);
+            border-radius: 6px;
+            padding: 7px 9px;
+            margin: 7px 0;
+            box-sizing: border-box;
+            color: #20170d;
+            overflow-wrap: anywhere;
+        }
+        .review-long-label {
+            display: block;
+            font: 750 .8rem/1.4 system-ui, sans-serif;
+            color: var(--review-mark-ink);
+            margin: 0 0 4px;
+        }
+        .review-long details { margin-top: 6px; font: 14px/1.5 system-ui, sans-serif; }
+        .review-long details summary { cursor: pointer; color: var(--review-mark-ink); font-weight: 700; }
+        .review-player-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 5px; }
+        .review-card-actions {
+            display: flex;
+            clear: both;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+        .review-card-button {
+            font: 650 .8rem/1.35 system-ui, sans-serif;
+            padding: 6px 9px;
+            border: 1px solid #79573b;
+            background: #fff0d6;
+            color: #493120;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .review-card-details {
+            clear: both;
+            margin-top: 8px;
+            border: 1px solid #bca27d;
+            border-radius: 6px;
+            background: #fff5e3;
+            color: #342417;
+            font: .9rem/1.4 system-ui, sans-serif;
+        }
+        .review-card-details > summary { cursor: pointer; padding: 8px 10px; font-weight: 750; }
+        .comparison-jump { margin-top: 10px; }
+        .comparison-row, #comparisonOverview { scroll-margin-top: 85px; }
+        .review-target-flash { outline: 4px solid #6c4608; outline-offset: 3px; }
+        .review-card.narrow-mode .review-player-value { font-size: .73rem; }
+        .review-card.narrow-mode .review-image-marker { font-size: .66rem; }
+        @media (max-width: 720px) {
+            .review-card .comparison-details { padding: 5px; }
+            .review-long { padding: 5px; }
+            .review-image-note { font-size: .62rem; }
+        }
+
+    </style>
+<style>
+body{--rail:min(390px,calc(22.5% - 24px))}
+#rail{position:fixed;right:0;top:0;width:var(--rail);height:100dvh;overflow:auto;overscroll-behavior:contain;z-index:35;padding:0 12px 16px 3px;box-sizing:border-box;scrollbar-width:thin}
+#comparisonOverview{width:100%;position:static;box-sizing:border-box;padding:8px;margin:10px 0;border:3px solid black;border-radius:12px;background:#e0b384 url(https://github.com/Beariar/ALP/blob/main/SpellDetailBackground3.jpg?raw=true) center repeat;box-shadow:8px 8px 5px #000}
+#rail .comparison-header{display:block}
+#rail h2{font: bold .78rem "Lexend Giga",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#140b07;background:#fff8e35c;padding:12px 8px;border-radius:9px 9px 0 0;border-bottom:2px solid #53031847}
+#comparisonOverview{font:15px/1.35 Georgia,serif}
+#rail nav{display:grid;grid-template-columns:1fr;gap:5px;margin:10px 0}
+#rail button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;box-sizing:border-box;font:12px/1.4 "Lexend Giga",sans-serif;color:white;background:linear-gradient(black,#07105C);border:2px solid #07105C;border-radius:8px;padding:7px 5px;cursor:pointer}
+#rail button:hover{background:linear-gradient(#1d2ec6,black);border-color:#1d2ec6}
+#rail button[aria-pressed=true]{background:linear-gradient(#85334a,#530318);border-color:#490013;box-shadow:inset 0 0 0 1px #f4c989;color:#ffe4af}
+#comparisonFilters button{justify-content:space-between;text-align:left}
+#rail button strong{background:#ffedc9;color:#30160b;border-radius:5px;padding:2px 6px;font:bold 14px Georgia}
+#rail .comparison-actions{display:block;margin:6px 0}
+#rail [hidden],#comparisonResults:empty{display:none!important}
+#comparisonFilters[inert]{opacity:.5}
+#comparisonResults{width:55%;min-width:0}
+#comparisonResults{grid-template-columns:minmax(0,1fr)}
+.copyPublic{cursor:pointer;background:#530318;color:white;border:1px solid #deb97a;border-radius:7px;padding:6px 10px;font:14px system-ui}
+.copyPublic:disabled{opacity:.5;cursor:default}
+.Postava>.copyPublic{position:absolute;top:6px;right:6px;z-index:5}
+.comparison-row summary{position:relative;padding-right:58px!important}
+summary>.copyPublic{position:absolute;right:6px;top:6px}
+@media(max-width:1150px),(orientation:portrait){
+html{overflow:hidden}body{height:66dvh;min-height:0;overflow:auto}#comparisonCards,#comparisonResults{flex:none}
+#rail{top:auto;bottom:0;right:0;width:100%;height:34dvh;background:#34231d;display:flex;align-items:flex-start;gap:10px}
+#rail>*{flex:1;min-width:0}
+#comparisonResults{width:95%}
+}
+@media(max-width:570px){#rail{display:block}}
+</style></head>
+
+<body>
+    <div class="HlavnyNadpis">
+        <h1>Postavy</h1>
+    </div>
+
+    <details class="Controls" aria-label="Vyhľadávanie a zoradenie postáv" open>
+        <summary class="control-summary">
+            <span class="control-summary-content">
+                <span class="control-summary-title">Vyhľadávanie a zoradenie</span>
+                <span class="control-summary-meta" id="filterSummary">Načítavam postavy...</span>
+            </span>
+        </summary>
+        <form class="control-panel-body" onsubmit="return false;">
+            <fieldset class="controls-layout" aria-label="Ovládanie zoznamu postáv">
+                <label for="searchInput">Hľadať:</label>
+                <input id="searchInput" type="search"
+                    placeholder="Meno, citát, hudba, priezvisko, rasa, zameranie, pôvod...">
+
+                <label for="searchField">V poli:</label>
+                <select id="searchField">
+                    <option value="All">Všetko</option>
+                    <option value="Name">Meno</option>
+                    <option value="FirstName">Krstné meno</option>
+                    <option value="FamilyName">Priezvisko</option>
+                    <option value="Nickname">Prezývka</option>
+                    <option value="Race">Rasa</option>
+                    <option value="Focus">Zameranie</option>
+                    <option value="Origin">Pôvod</option>
+                    <option value="God">Boh</option>
+                    <option value="Age">Vek</option>
+                    <option value="Status">Stav</option>
+                    <option value="Title">Titul</option>
+                    <option value="Position">Pozícia</option>
+                    <option value="Logo">Okupácia</option>
+                    <option value="Quote">Citát</option>
+                    <option value="Music">Hudba</option>
+                    <option value="Description">Popis</option>
+                    <option value="DM_Data">DM_Data</option>
+                </select>
+
+                <label for="sortField">Zoradiť podľa:</label>
+                <select id="sortField">
+                    <option value="OriginalOrder">Pôvodné poradie zo súboru</option>
+                    <option value="Name">Meno</option>
+                    <option value="FirstName">Krstné meno</option>
+                    <option value="FamilyName">Priezvisko</option>
+                    <option value="Nickname">Prezývka</option>
+                    <option value="Race">Rasa</option>
+                    <option value="Focus">Zameranie</option>
+                    <option value="Origin">Pôvod</option>
+                    <option value="God">Boh</option>
+                    <option value="Age">Vek</option>
+                    <option value="Status">Stav</option>
+                    <option value="Title">Titul</option>
+                    <option value="Position">Pozícia</option>
+                    <option value="Logo">Okupácia</option>
+                </select>
+
+                <button id="sortDirectionButton" class="button" type="button" data-direction="asc">A → Z</button>
+                <button id="resetFiltersButton" class="button" type="button">Reset</button>
+                <span id="resultCount"></span>
+            </fieldset>
+        </form>
+    </details>
+
+    <aside id="rail">
+    <section id="comparisonOverview" class="comparison-panel" aria-label="Prehľad zverejnenia postáv">
+        <header class="comparison-header">
+            <span>
+                <h2>Prehľad pre hráčov</h2>
+                <p>Porovnanie DM údajov s údajmi dostupnými hráčom.</p>
+            </span>
+            <span class="comparison-actions">
+                <button type="button" class="comparison-refresh" id="comparisonRefresh">↻ Obnoviť CSV</button>
+            </span>
+        </header>
+        <details class="comparison-note">
+            <summary>Ako čítať prehľad</summary>
+            <p><span class="comparison-chip omitted">Chýba</span> – DM údaj existuje, hráči ho nemajú.
+                <span class="comparison-chip changed">Rozdiel</span> – obe hodnoty existujú, ale nie sú rovnaké.
+                <span class="comparison-chip playerExtra">Navyše</span> – údaj majú len hráči.</p>
+            <p>Postavy sa párujú podľa jedinečnej hodnoty Image alebo mena; poradie riadkov sa ignoruje.
+                Ak sa identifikátory nezhodujú jednoznačne, riadok je označený na kontrolu.
+                V kartách sú rozdielne hodnoty zvýraznené priamo pri príslušnom poli. Zoznam rozdielov ponúka podrobné porovnanie a skok na kartu. Prázdne hodnoty a „None“ sa považujú za nezadané. DM_Data sa neporovnáva, no jeho neprázdna hodnota v hráčskom CSV vyvolá upozornenie.
+                Žiadne údaje sa automaticky neupravujú.</p>
+        </details>
+        <nav class="comparison-view-controls" id="comparisonViewControls" aria-label="Spôsob zobrazenia prehľadu">
+            <button type="button" class="comparison-view-button" id="comparisonCardsButton" aria-pressed="true">Karty s rozdielmi</button>
+            <button type="button" class="comparison-view-button" id="comparisonListButton" aria-pressed="false">Zoznam rozdielov</button>
+<button class="comparison-view-button" id="off" aria-pressed="false">Vypnuté</button>
+        </nav>
+        <nav class="comparison-filters" id="comparisonFilters" aria-label="Filtrovať podľa výsledku porovnania" hidden></nav>
+        <output class="comparison-count" id="comparisonCount" aria-live="polite"></output>
+        </section></aside>
+<main class="comparison-list comparison-panel" id="comparisonResults"></main>
+
+    <section id="comparisonCards" class="comparison-native-cards" aria-label="Karty postáv s vyznačenými rozdielmi" hidden></section>
+
+    <aside id="musicPlayer" class="music-player-sticky" hidden>
+        <span id="musicPlayerTitle" class="music-player-title">Hudba postavy</span>
+        <span id="musicPlayerSubtitle" class="music-player-subtitle"></span>
+        <audio id="sharedCharacterAudio" controls preload="none"></audio>
+        <span class="music-player-actions">
+            <button id="musicStopButton" class="music-player-action-button" type="button">Stop</button>
+            <button id="musicSkipButton" class="music-player-action-button" type="button" hidden>Skip</button>
+        </span>
+        <span id="musicQueueStatus" class="music-player-queue"></span>
+    </aside>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script>
+        let allCharacters = [];
+        const musicQueue = [];
+        let currentMusicTrack = null;
+
+        const searchableFields = [
+            "Name", "FirstName", "FamilyName", "Nickname", "Race", "Focus", "Origin",
+            "God", "Age", "Status", "Title", "Position", "Logo", "Quote", "Music", "Description", "DM_Data"
+        ];
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        function normalizeText(value) {
+            return String(value ?? "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .trim();
+        }
+
+        function isLivingStatus(status) {
+            const normalizedStatus = normalizeText(status);
+            return normalizedStatus === "zivy" || normalizedStatus === "ziva";
+        }
+
+        function hasCharacterQuote(quote) {
+            const normalizedQuote = normalizeText(quote);
+            return normalizedQuote !== "" && normalizedQuote !== "none";
+        }
+
+        function getCharacterMusic(character) {
+            const musicColumnCandidates = ["Music", "Hudba", "Pieseň", "Piesen", "Song", "Skladba"];
+
+            for (const columnName of musicColumnCandidates) {
+                if (character[columnName] !== undefined) return character[columnName];
+            }
+
+            const normalizedCandidateNames = musicColumnCandidates.map(normalizeText);
+            const matchingColumnName = Object.keys(character).find(columnName =>
+                normalizedCandidateNames.includes(normalizeText(columnName))
+            );
+
+            return matchingColumnName ? character[matchingColumnName] : "";
+        }
+
+        function hasCharacterMusic(music) {
+            const normalizedMusic = normalizeText(music);
+            return normalizedMusic !== "" && normalizedMusic !== "none";
+        }
+
+        function getCharacterLogos(logoValue) {
+            return String(logoValue ?? "")
+                .split(/[;,]+/)
+                .map(logoName => logoName.trim())
+                .filter(logoName => {
+                    const normalizedLogoName = normalizeText(logoName);
+                    return normalizedLogoName !== "" && normalizedLogoName !== "none";
+                });
+        }
+
+        function buildCharacterLogoUrl(logoName) {
+            const trimmedLogoName = String(logoName ?? "").trim();
+            const logoFileName = trimmedLogoName.toLowerCase().endsWith(".png")
+                ? trimmedLogoName
+                : `${trimmedLogoName}.png`;
+
+            return `https://cdn.jsdelivr.net/gh/Beariar/ALP@main/FactionLogo/${encodeURIComponent(logoFileName)}`;
+        }
+
+        function buildCharacterLogoMarkup(logoValue) {
+            const logos = getCharacterLogos(logoValue);
+
+            if (logos.length === 0) return "";
+
+            return logos.map((logoName, index) => {
+                //const offset = index * 1.5 * 5;
+                const zIndex = 10 - index;
+                const widthOfLogo = 5 * (1 / ((index / 2) + 1));
+                const offset = index * widthOfLogo + index;
+
+                return `
+                <img
+                    src="${escapeHtml(buildCharacterLogoUrl(logoName))}"
+                    alt="${escapeHtml(logoName)}"
+                    title="${escapeHtml(logoName)}"
+                    style="width: ${widthOfLogo}%; position: absolute; top: ${2}%; left: ${1 + offset}%; z-index: ${zIndex};">
+            `;
+            }).join("");
+        }
+
+        function buildCharacterMusicUrl(music) {
+            const trimmedMusic = String(music ?? "").trim();
+            const musicFileName = trimmedMusic.toLowerCase().endsWith(".mp3")
+                ? trimmedMusic
+                : `${trimmedMusic}.mp3`;
+
+            return `https://cdn.jsdelivr.net/gh/Beariar/ALP@main/Postavy/Music/${encodeURIComponent(musicFileName)}`;
+        }
+
+        function getNameParts(name) {
+            const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
+
+            return {
+                firstName: parts[0] || "",
+                familyName: parts.length > 1 ? parts[parts.length - 1] : ""
+            };
+        }
+
+        function getFieldValue(character, fieldName) {
+            const nameParts = getNameParts(character.Name);
+
+            if (fieldName === "FirstName") return nameParts.firstName;
+            if (fieldName === "FamilyName") return nameParts.familyName;
+            if (fieldName === "Quote") return character["Citát"] ?? "";
+            if (fieldName === "Music") return getCharacterMusic(character);
+
+            return character[fieldName] ?? "";
+        }
+
+        function compareCharacters(a, b, fieldName, direction) {
+            if (fieldName === "OriginalOrder") {
+                const originalOrderResult = (a._originalIndex ?? 0) - (b._originalIndex ?? 0);
+                return direction === "desc" ? -originalOrderResult : originalOrderResult;
+            }
+
+            const valueA = getFieldValue(a, fieldName);
+            const valueB = getFieldValue(b, fieldName);
+            const numberA = Number(String(valueA).replace(/[^0-9.-]/g, ""));
+            const numberB = Number(String(valueB).replace(/[^0-9.-]/g, ""));
+
+            let result;
+
+            if (fieldName === "Age" && !Number.isNaN(numberA) && !Number.isNaN(numberB)) {
+                result = numberA - numberB;
+            } else {
+                result = String(valueA).localeCompare(String(valueB), "sk", {
+                    sensitivity: "base",
+                    numeric: true
+                });
+            }
+
+            return direction === "desc" ? -result : result;
+        }
+
+        function characterMatchesSearch(character, searchTerm, selectedField) {
+            if (!searchTerm) return true;
+
+            const normalizedSearchTerm = normalizeText(searchTerm);
+            const fieldsToSearch = selectedField === "All" ? searchableFields : [selectedField];
+
+            return fieldsToSearch.some(fieldName => {
+                const fieldValue = getFieldValue(character, fieldName);
+                return normalizeText(fieldValue).includes(normalizedSearchTerm);
+            });
+        }
+
+        function createCharacterCard(character, reviewRow = null) {
+            const {
+                Image,
+                Logo,
+                Name,
+                Nickname,
+                Race,
+                Focus,
+                Origin,
+                God,
+                Age,
+                Status,
+                Title,
+                Position,
+                Description,
+                DM_Data
+            } = character;
+
+            const quote = character["Citát"] ?? "";
+            const originalQuoteMarkup = hasCharacterQuote(quote)
+                ? `<hr><p class="character-quote">“${escapeHtml(quote)}”</p>`
+                : "";
+
+            const characterQuoteMarkup = nativeLongMarkup(reviewRow, "Citát", originalQuoteMarkup, "Citát");
+
+            const music = getCharacterMusic(character);
+            const characterMusicMarkup = hasCharacterMusic(music)
+                ? `
+                <button
+                    class="character-music-button"
+                    type="button"
+                    data-character-music-button
+                    data-music-character="${escapeHtml(Name)}"
+                    data-music-title="${escapeHtml(music)}"
+                    data-music-url="${escapeHtml(buildCharacterMusicUrl(music))}"
+                    aria-label="Prehrať hudbu postavy ${escapeHtml(Name)}"
+                    title="Prehrať hudbu postavy">
+                    ♪
+                </button>
+              `
+                : "";
+
+            const livingCharacter = isLivingStatus(Status);
+            const portraitStateClass = livingCharacter ? "portrait--living" : "portrait--departed";
+            const portraitTitle = livingCharacter
+                ? escapeHtml(Name)
+                : `${escapeHtml(Name)} - táto postava už nežije`;
+
+            const characterDiv = document.createElement('div');
+            characterDiv.className = 'Postava';
+
+            var writeNickname = "";
+
+            if (Nickname !== null && Nickname !== "") {
+                writeNickname = " - "+Nickname;
+            }
+
+            const portraitImage = reviewRow && !comparisonValue(Image)
+                ? '<span class="review-image-empty">Bez portrétu</span>'
+                : `<img ${reviewRow ? 'loading="lazy" decoding="async"' : ''} src="https://cdn.jsdelivr.net/gh/Beariar/ALP@main/Postavy/JPEG_2026/${escapeHtml(Image)}.jpg" alt="${escapeHtml(Name)}">`;
+            const nameMarkup = nativeValueMarkup(reviewRow, "Name", escapeHtml(reviewRow && !comparisonValue(Name) ? "Bez mena" : Name), "Meno");
+            const nicknameMarkup = nativeValueMarkup(reviewRow, "Nickname",
+                escapeHtml(reviewRow && !comparisonValue(Nickname) ? "" : writeNickname), "Prezývka");
+            characterDiv.innerHTML = `
+            <span class="character-portrait ${portraitStateClass}" title="${portraitTitle}">
+                ${portraitImage}
+                ${nativeImageMarker(reviewRow)}
+            </span>
+            ${buildCharacterLogoMarkup(Logo)}
+            ${characterMusicMarkup}
+            <h2>${nameMarkup} ${nicknameMarkup}</h2>
+            ${nativeCardStatusMarkup(reviewRow)}
+            ${characterQuoteMarkup}
+            <hr>
+            ${nativeFieldMarkup(reviewRow, "Race", Race, "Rasa")}
+            <br>${nativeFieldMarkup(reviewRow, "Focus", Focus, "Zameranie")}
+            <br>${nativeFieldMarkup(reviewRow, "Origin", Origin, "Pôvod")}
+            <br>${nativeFieldMarkup(reviewRow, "God", God, "Boh")}
+            <br>${nativeFieldMarkup(reviewRow, "Age", Age, "Vek")}
+            <br>${nativeFieldMarkup(reviewRow, "Status", Status, "Stav")}
+            <br>${nativeFieldMarkup(reviewRow, "Title", Title, "Titul")}
+            <br>${nativeFieldMarkup(reviewRow, "Position", Position, "Pozícia")}
+            <br>${nativeFieldMarkup(reviewRow, "Logo", Logo, "Okupácia")}
+            ${nativeAdditionalDiffs(reviewRow)}
+            <hr>
+            ${nativeLongMarkup(reviewRow, "Description", Description ?? "", "Popis")}
+            <hr>
+            ${DM_Data ?? ""}
+        `;
+
+            characterDiv.append(copyButton(reviewRow ? reviewRow.dm : character));
+            return characterDiv;
+        }
+
+        function getMusicPlayerElements() {
+            return {
+                player: document.getElementById("musicPlayer"),
+                audio: document.getElementById("sharedCharacterAudio"),
+                title: document.getElementById("musicPlayerTitle"),
+                subtitle: document.getElementById("musicPlayerSubtitle"),
+                queueStatus: document.getElementById("musicQueueStatus"),
+                stopButton: document.getElementById("musicStopButton"),
+                skipButton: document.getElementById("musicSkipButton")
+            };
+        }
+
+        function updateMusicPlayerUi() {
+            const { player, title, subtitle, queueStatus, skipButton } = getMusicPlayerElements();
+            const hasCurrentTrack = Boolean(currentMusicTrack);
+
+            player.hidden = !hasCurrentTrack;
+
+            if (!hasCurrentTrack) {
+                title.textContent = "Hudba postavy";
+                subtitle.textContent = "";
+                queueStatus.textContent = "";
+                skipButton.hidden = true;
+                return;
+            }
+
+            title.textContent = currentMusicTrack.characterName;
+            subtitle.textContent = currentMusicTrack.songName;
+            skipButton.hidden = musicQueue.length === 0;
+            queueStatus.textContent = musicQueue.length > 0
+                ? `V poradí: ${musicQueue.length}`
+                : "";
+        }
+
+        function playMusicTrack(track) {
+            const { audio } = getMusicPlayerElements();
+
+            currentMusicTrack = track;
+            audio.src = track.url;
+            audio.load();
+            updateMusicPlayerUi();
+
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Some browsers may still require direct user interaction with the audio control.
+                    updateMusicPlayerUi();
+                });
+            }
+        }
+
+        function enqueueCharacterMusic(track) {
+            const { audio } = getMusicPlayerElements();
+
+            if (!currentMusicTrack) {
+                playMusicTrack(track);
+                return;
+            }
+
+            if (currentMusicTrack.url === track.url) {
+                if (audio.paused) {
+                    audio.play().catch(() => updateMusicPlayerUi());
+                }
+                updateMusicPlayerUi();
+                return;
+            }
+
+            musicQueue.push(track);
+            updateMusicPlayerUi();
+        }
+
+        function playNextQueuedMusic() {
+            if (musicQueue.length > 0) {
+                playMusicTrack(musicQueue.shift());
+                return;
+            }
+
+            stopMusicPlayer();
+        }
+
+        function stopMusicPlayer() {
+            const { audio } = getMusicPlayerElements();
+
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            currentMusicTrack = null;
+            musicQueue.length = 0;
+            updateMusicPlayerUi();
+        }
+
+        function setupSharedMusicPlayer() {
+            const { audio, stopButton, skipButton } = getMusicPlayerElements();
+
+            document.body.addEventListener("click", event => {
+                const musicButton = event.target.closest("[data-character-music-button]");
+                if (!musicButton) return;
+
+                enqueueCharacterMusic({
+                    characterName: musicButton.dataset.musicCharacter || "Neznáma postava",
+                    songName: musicButton.dataset.musicTitle || "Hudba postavy",
+                    url: musicButton.dataset.musicUrl || ""
+                });
+            });
+
+            stopButton.addEventListener("click", stopMusicPlayer);
+            skipButton.addEventListener("click", playNextQueuedMusic);
+            audio.addEventListener("ended", playNextQueuedMusic);
+        }
+
+        function renderCharacters() {
+            if (comparisonActive) { renderComparison(); return; }
+            const searchTerm = document.getElementById("searchInput").value;
+            const searchField = document.getElementById("searchField").value;
+            const sortField = document.getElementById("sortField").value;
+            const sortDirection = document.getElementById("sortDirectionButton").dataset.direction;
+
+            document.querySelectorAll('.Postava').forEach(card => card.remove());
+
+            const visibleCharacters = allCharacters
+                .filter(character => characterMatchesSearch(character, searchTerm, searchField))
+                .sort((a, b) => compareCharacters(a, b, sortField, sortDirection));
+
+            visibleCharacters.forEach(character => {
+                document.body.appendChild(createCharacterCard(character));
+            });
+
+            const resultText = `Zobrazené: ${visibleCharacters.length} / ${allCharacters.length}`;
+            document.getElementById("resultCount").textContent = resultText;
+            document.getElementById("filterSummary").textContent = `${visibleCharacters.length} / ${allCharacters.length}`;
+            applyOrientationStyles();
+        }
+
+        // Comparison mode is read-only. CSV rows are never copied or written by this page.
+        const DM_CSV_URL = "https://raw.githubusercontent.com/Beariar/ALP/main/Postavy/_PostavyFormatDM_2.csv";
+        const PLAYER_CSV_URLS = [
+            new URL("_PostavyFormat5.csv", DM_CSV_URL).href,
+            new URL("_PostavyFormat5.CSV", DM_CSV_URL).href
+        ];
+        const comparisonLabels = {
+            Image: "Portrét", Name: "Meno", Nickname: "Prezývka", Race: "Rasa",
+            Focus: "Zameranie", Origin: "Pôvod", God: "Boh", Age: "Vek",
+            Status: "Stav", Title: "Titul", Position: "Pozícia", Logo: "Okupácia",
+            Class: "Trieda", Description: "Popis", "Citát": "Citát", Music: "Hudba",
+            DM_Data: "DM_Data"
+        };
+        const statusLabels = {
+            changed: "Rozdielne údaje", dmOnly: "Chýba u hráčov",
+            playerOnly: "Iba u hráčov", ambiguous: "Overiť zhodu", same: "Zhodné"
+        };
+        const statusOrder = { dmOnly: 0, changed: 1, ambiguous: 2, playerOnly: 3, same: 4 };
+        const fieldOrder = ["Name", "Nickname", "Image", "Race", "Focus", "Class",
+            "Origin", "God", "Age", "Status", "Title", "Position", "Logo", "Citát", "Music", "Description"];
+        let dmCsv = null;
+        let comparisonActive = true;
+        let comparisonLoading = false;
+        let comparisonError = "";
+        let comparisonRows = [];
+        let comparisonFilter = "all";
+        let comparisonView = "cards";
+        let comparisonRequest = 0;
+        let comparisonWarnings = [];
+        let comparisonReady = false;
+        const publicFields = "Image|Logo|Name|Nickname|Citát|Music|Race|Focus|Origin|God|Age|Status|Title|Position|Description".split("|");
+        let copyFields = publicFields;
+        function copyButton(dm){
+            const b=document.createElement("button");
+            b.type="button"; b.className="copyPublic"; b.disabled=!dm;
+            b.title=dm?"Kopírovať pre hráčov":"Chýba DM záznam";
+            b.setAttribute("aria-label",b.title);
+            b.textContent="📋";
+            let timer;
+            b.onclick=async e=>{
+                e.preventDefault(); e.stopPropagation();
+                const data=Papa.unparse([copyFields.map(k=>dm[k]??"")],{delimiter:"\t",header:false});
+                try{
+                    try{await navigator.clipboard.writeText(data)}
+                    catch{
+                        const t=document.createElement("textarea");
+                        t.style="position:fixed;top:0;opacity:0"; t.value=data;document.body.append(t);
+                        try{t.select();if(!document.execCommand("copy"))throw Error()}finally{t.remove()}
+                    }
+                    b.textContent="✓ Skopírované";
+                }catch{b.textContent="Chyba kopírovania"}
+                clearTimeout(timer);timer=setTimeout(()=>b.textContent="📋",1600);
+            };
+            return b;
+        }
+
+        function canonicalField(field) {
+            const name = String(field ?? "").trim().replace(/^\uFEFF/, "");
+            const normalized = normalizeText(name);
+            if (["hudba", "piesen", "song", "skladba", "music"].includes(normalized)) return "Music";
+            if (["citat", "quote"].includes(normalized)) return "Citát";
+            return Object.keys(comparisonLabels).find(key => normalizeText(key) === normalized) || name;
+        }
+
+        function comparisonValue(value) {
+            const text = String(value ?? "").replace(/\r\n?/g, "\n").trim();
+            return /^none$/i.test(text) ? "" : text;
+        }
+
+        // Do not normalize case, accents, or internal whitespace when comparing the actual content.
+        // Names are normalized only when identifying the same character.
+        function identityKey(character, field) {
+            const value = comparisonValue(character?.[field]);
+            if (!value) return "";
+            return field === "Name" ? normalizeText(value).replace(/\s+/g, " ") : value;
+        }
+
+        function createIdentityIndex(characters, field) {
+            const index = new Map();
+            characters.forEach(character => {
+                const key = identityKey(character, field);
+                if (!key) return;
+                if (!index.has(key)) index.set(key, []);
+                index.get(key).push(character);
+            });
+            return index;
+        }
+
+        function getComparisonFields(dmFields, playerFields) {
+            const fields = [...new Set([...dmFields, ...playerFields])]
+                .filter(field => field && field !== "DM_Data" && field !== "_originalIndex");
+            return [...fieldOrder.filter(field => fields.includes(field)), ...fields.filter(field => !fieldOrder.includes(field))];
+        }
+
+        function getFieldDifferences(dm, player, fields) {
+            const differences = [];
+            for (const field of fields) {
+                const dmValue = comparisonValue(dm?.[field]);
+                const playerValue = comparisonValue(player?.[field]);
+                if (dmValue === playerValue) continue;
+                differences.push({
+                    field, dmValue, playerValue,
+                    kind: !playerValue ? "omitted" : !dmValue ? "playerExtra" : "changed"
+                });
+            }
+            // DM_Data is deliberately private; flag a leak without comparing/showing its DM value.
+            if (comparisonValue(player?.DM_Data)) {
+                differences.push({
+                    field: "DM_Data", dmValue: "", playerValue: comparisonValue(player.DM_Data),
+                    kind: "playerExtra", privateColumn: true
+                });
+            }
+            return differences;
+        }
+
+        function comparePublication(dmCharacters, playerCharacters, dmFields, playerFields) {
+            const fields = getComparisonFields(dmFields, playerFields);
+            const indexes = {};
+            const proposals = new Map();
+            const addProposal = (from, to) => {
+                if (!proposals.has(from)) proposals.set(from, new Set());
+                proposals.get(from).add(to);
+            };
+            for (const field of ["Image", "Name"]) {
+                const dmIndex = createIdentityIndex(dmCharacters, field);
+                const playerIndex = createIdentityIndex(playerCharacters, field);
+                indexes[field] = { dmIndex, playerIndex };
+                for (const [key, dmMatches] of dmIndex) {
+                    const playerMatches = playerIndex.get(key) || [];
+                    if (dmMatches.length === 1 && playerMatches.length === 1) {
+                        addProposal(dmMatches[0], playerMatches[0]);
+                        addProposal(playerMatches[0], dmMatches[0]);
+                    }
+                }
+            }
+
+            // Contradictory unique matches are not silently resolved using one identifier.
+            const conflicts = new Set([...proposals].filter(([, candidates]) => candidates.size > 1).map(([row]) => row));
+            const queue = [...conflicts];
+            while (queue.length) {
+                const row = queue.pop();
+                for (const candidate of proposals.get(row) || []) {
+                    if (!conflicts.has(candidate)) { conflicts.add(candidate); queue.push(candidate); }
+                }
+            }
+            const matchedPlayers = new Set();
+            const entries = [];
+            function candidateRows(row, side) {
+                const candidates = new Set();
+                for (const field of ["Image", "Name"]) {
+                    const counterpartIndex = side === "dm" ? indexes[field].playerIndex : indexes[field].dmIndex;
+                    for (const candidate of counterpartIndex.get(identityKey(row, field)) || []) candidates.add(candidate);
+                }
+                return [...candidates];
+            }
+            for (const dm of dmCharacters) {
+                const proposal = [...(proposals.get(dm) || [])];
+                if (!conflicts.has(dm) && proposal.length === 1) {
+                    const player = proposal[0];
+                    matchedPlayers.add(player);
+                    const diffs = getFieldDifferences(dm, player, fields);
+                    entries.push({ dm, player, status: diffs.length ? "changed" : "same", diffs });
+                } else {
+                    const candidates = candidateRows(dm, "dm");
+                    entries.push({
+                        dm, player: null, status: candidates.length || (!identityKey(dm, "Image") && !identityKey(dm, "Name")) ? "ambiguous" : "dmOnly",
+                        candidates, diffs: getFieldDifferences(dm, null, fields)
+                    });
+                }
+            }
+            for (const player of playerCharacters) {
+                if (matchedPlayers.has(player)) continue;
+                const candidates = candidateRows(player, "player");
+                entries.push({
+                    dm: null, player, status: candidates.length || (!identityKey(player, "Image") && !identityKey(player, "Name")) ? "ambiguous" : "playerOnly",
+                    candidates, diffs: getFieldDifferences(null, player, fields)
+                });
+            }
+            return entries;
+        }
+
+        function parseCharacterCsv(data, label) {
+            const parsed = Papa.parse(data.replace(/^\uFEFF/, ""), {
+                delimiter: "|", header: true, skipEmptyLines: "greedy", comments: "#",
+                transformHeader: header => canonicalField(header)
+            });
+            const fields = parsed.meta.fields || [];
+            if (!fields.includes("Name") && !fields.includes("Image")) {
+                throw new Error(label + ": chýba stĺpec Name alebo Image. Skontroluj formát CSV.");
+            }
+            if (new Set(fields).size !== fields.length || Object.keys(parsed.meta.renamedHeaders || {}).length) {
+                throw new Error(label + ": názvy stĺpcov sa opakujú. Skontroluj hlavičku CSV.");
+            }
+            const severe = parsed.errors.filter(error => error.code !== "TooFewFields");
+            if (severe.length) {
+                throw new Error(label + ": neplatné CSV (" + severe[0].message + ").");
+            }
+            const shortRows = parsed.errors.filter(error => error.code === "TooFewFields").length;
+            return {
+                fields,
+                rows: parsed.data.map((character, index) => ({ ...character, _originalIndex: index })),
+                warnings: shortRows ? [label + ": " + shortRows + " riadkov má menej stĺpcov; chýbajúce hodnoty sa berú ako prázdne."] : []
+            };
+        }
+
+        async function fetchCharacterCsv(urls, label) {
+            for (let i = 0; i < urls.length; i++) {
+                const response = await fetch(urls[i], { cache: "no-store" });
+                if (response.status === 404 && i + 1 < urls.length) continue;
+                if (!response.ok) throw new Error(label + ": súbor sa nepodarilo načítať (HTTP " + response.status + ").");
+                return parseCharacterCsv(await response.text(), label);
+            }
+            throw new Error(label + ": súbor sa nenašiel.");
+        }
+
+        function getComparisonElement(id) { return document.getElementById(id); }
+
+        function getComparisonCounts() {
+            const counts = { all: comparisonRows.length, issues: 0, changed: 0, dmOnly: 0, playerOnly: 0, ambiguous: 0, same: 0 };
+            for (const row of comparisonRows) {
+                counts[row.status]++;
+                if (row.status !== "same") counts.issues++;
+            }
+            return counts;
+        }
+
+        function comparisonSearchMatches(row, term, field) {
+            if (!term) return true;
+            return [row.dm, row.player].filter(Boolean).some(character =>
+                characterMatchesSearch(character, term, field) ||
+                (field === "All" && Object.entries(character).some(([key, value]) =>
+                    !key.startsWith("_") && normalizeText(value).includes(normalizeText(term))))
+            );
+        }
+
+        function comparisonCell(value, classes, field) {
+            if (!value) return '<td class="comparison-empty">— nezadané —</td>';
+            const imagePreview = field === "Image"
+                ? '<img class="comparison-portrait" loading="lazy" src="https://cdn.jsdelivr.net/gh/Beariar/ALP@main/Postavy/JPEG_2026/' +
+                    escapeHtml(encodeURIComponent(value)) + '.jpg" alt="Portrét">'
+                : "";
+            return '<td class="' + classes + '">' + escapeHtml(value) + imagePreview + '</td>';
+        }
+
+        function comparisonDetailMarkup(row) {
+            const candidateMarkup = row.status === "ambiguous"
+                ? '<p><strong>Párovanie vyžaduje kontrolu.</strong> ' +
+                    (row.candidates?.length ? 'Možné záznamy v druhom súbore: ' + row.candidates.map(candidate =>
+                        escapeHtml(candidate.Name || "Bez mena") + " [" + escapeHtml(candidate.Image || "bez Image") + "]").join("; ")
+                        : 'Záznam nemá použiteľné meno ani Image.') + '</p>'
+                : "";
+            if (!row.diffs.length) return candidateMarkup + '<p>V porovnávaných stĺpcoch neboli zistené rozdiely.</p>';
+            const rows = row.diffs.map(diff => {
+                const playerClass = diff.kind === "changed" ? "comparison-player-changed" : diff.kind === "playerExtra" ? "comparison-player-extra" : "";
+                const dmCell = diff.privateColumn
+                    ? '<td>— súkromné pole, neporovnáva sa —</td>'
+                    : comparisonCell(diff.dmValue, "", diff.field);
+                const playerCell = comparisonCell(diff.playerValue, playerClass, diff.field);
+                const qualifier = diff.privateColumn ? " (pozor: zverejnené!)" : "";
+                return '<tr><th scope="row">' + escapeHtml(comparisonLabels[diff.field] || diff.field) + escapeHtml(qualifier) +
+                    '</th>' + dmCell + playerCell + '</tr>';
+            }).join("");
+            const heading = row.status === "ambiguous" ? "Údaje samotného záznamu (zhoda nepotvrdená)"
+                : row.status === "dmOnly" || row.status === "playerOnly" ? "Údaje záznamu" : "Rozdielne hodnoty";
+            return candidateMarkup + '<h3>' + heading + '</h3><table><thead><tr><th scope="col">Pole</th><th scope="col">DM</th><th scope="col">Hráči</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        }
+
+        const reviewDiffLabels = {
+            omitted: "U hráčov chýba",
+            changed: "Iná hodnota u hráčov",
+            playerExtra: "Údaj iba u hráčov"
+        };
+
+        // Only highlight field-level differences on positively matched records.
+        // Unmatched/ambiguous records are identified by their whole-card treatment.
+        function nativeCardDiff(row, field) {
+            return row?.dm && row?.player ? row.diffs.find(diff => diff.field === field && !diff.privateColumn) : null;
+        }
+
+        function nativeValueMarkup(row, field, originalMarkup, label = "") {
+            const diff = nativeCardDiff(row, field);
+            if (!diff) return originalMarkup;
+            const playerText = diff.playerValue || "— nezadané —";
+            const dmText = diff.dmValue ? originalMarkup : escapeHtml(label ? label + ": —" : "—");
+            return '<span class="review-mark ' + diff.kind + '" title="' + escapeHtml(reviewDiffLabels[diff.kind]) + '">' +
+                dmText + '<span class="review-player-value">Hráči: ' + escapeHtml(playerText) + '</span></span>';
+        }
+
+        function nativeFieldMarkup(row, field, value, label) {
+            const original = '<b>' + escapeHtml(label) + ':</b> ' + escapeHtml(value);
+            const diff = nativeCardDiff(row, field);
+            if (!diff) return original;
+            return nativeValueMarkup(row, field, original, label);
+        }
+
+        function nativeLongMarkup(row, field, originalMarkup, label) {
+            const diff = nativeCardDiff(row, field);
+            if (!diff) return originalMarkup;
+            const playerText = diff.playerValue
+                ? '<details><summary>Zobraziť hráčsku hodnotu</summary><span class="review-player-text">' +
+                    escapeHtml(diff.playerValue) + '</span></details>'
+                : '<span class="review-long-label">Hráči: — nezadané —</span>';
+            return '<article class="review-long ' + diff.kind + '"><span class="review-long-label">' +
+                escapeHtml(label + " · " + reviewDiffLabels[diff.kind]) + '</span>' +
+                (diff.dmValue ? originalMarkup : '<span>DM: — nezadané —</span>') + playerText + '</article>';
+        }
+
+        function nativeImageMarker(row) {
+            if (!row) return "";
+            const diff = nativeCardDiff(row, "Image");
+            const status = row.status;
+            let type = "", caption = "", note = "";
+            if (diff) {
+                type = diff.kind;
+                caption = diff.kind === "changed" ? "INÝ PORTRÉT" :
+                    diff.kind === "omitted" ? "PORTRÉT CHÝBA U HRÁČOV" : "PORTRÉT IBA U HRÁČOV";
+                note = diff.playerValue ? "Hráči: " + diff.playerValue : "Hráči: —";
+            } else if (status === "dmOnly") { type = status; caption = "CHÝBA U HRÁČOV"; }
+            else if (status === "playerOnly") { type = status; caption = "IBA U HRÁČOV"; }
+            else if (status === "ambiguous") { type = status; caption = "OVERIŤ ZHODU"; }
+            return caption ? '<span class="review-image-marker ' + type + '">' + escapeHtml(caption) + '</span>' +
+                (note ? '<span class="review-image-note">' + escapeHtml(note) + '</span>' : "") : "";
+        }
+
+        function nativeCardStatusMarkup(row) {
+            if (!row) return "";
+            const description = {
+                dmOnly: "Celá postava chýba v hráčskom CSV. Zobrazené sú údaje DM.",
+                playerOnly: "Celá postava chýba v DM CSV. Zobrazené sú údaje hráčov.",
+                ambiguous: "Záznam sa nepodarilo bezpečne spárovať. Zobrazené sú údaje " + (row.dm ? "DM." : "hráčov."),
+                changed: "",
+                same: ""
+            };
+            const text = statusLabels[row.status] + (row.status === "changed" ? " · " + row.diffs.length : "");
+            return '<span class="review-card-status">' + escapeHtml(text) + '</span>' +
+                (description[row.status] ? '<span class="review-card-context">' + escapeHtml(description[row.status]) + '</span>' : "");
+        }
+
+        function nativeAdditionalDiffs(row) {
+            if (!row) return "";
+            const shownFields = new Set(["Image","Name","Nickname","Race","Focus","Origin","God","Age","Status","Title","Position","Logo","Citát","Description"]);
+            const additional = row.diffs.filter(diff => diff.privateColumn ||
+                (row.dm && row.player && !shownFields.has(diff.field)));
+            return additional.map(diff => {
+                if (diff.privateColumn) return '<span class="review-extra-line"><span class="review-mark playerExtra"><b>Pozor:</b> DM_Data je vyplnené u hráčov.</span></span>';
+                return '<span class="review-extra-line">' + nativeFieldMarkup(row, diff.field, diff.dmValue, comparisonLabels[diff.field] || diff.field) + '</span>';
+            }).join("");
+        }
+
+        function createNativeComparisonCard(row) {
+            const card = createCharacterCard(row.dm || row.player, row);
+            card.classList.add("review-card");
+            card.dataset.reviewStatus = row.status;
+            card.id = comparisonRowId(row, "card");
+            const actions = document.createElement("footer");
+            actions.className = "review-card-actions";
+            const listButton = document.createElement("button");
+            listButton.type = "button";
+            listButton.className = "review-card-button";
+            listButton.textContent = "Zobraziť v zozname";
+            listButton.addEventListener("click", () => jumpToComparison(row, "list"));
+            actions.appendChild(listButton);
+            card.appendChild(actions);
+            if (row.status !== "same") {
+                const details = document.createElement("details");
+                details.className = "review-card-details";
+                const summary = document.createElement("summary");
+                summary.textContent = "Podrobné porovnanie DM / hráči";
+                details.appendChild(summary);
+                details.addEventListener("toggle", () => {
+                    if (!details.open || details.querySelector(".comparison-details")) return;
+                    const content = document.createElement("article");
+                    content.className = "comparison-details";
+                    content.innerHTML = comparisonDetailMarkup(row);
+                    details.appendChild(content);
+                });
+                card.appendChild(details);
+            }
+            return card;
+        }
+
+        function comparisonRowId(row, type) {
+            // Row indices, not names, distinguish duplicate/ambiguous records.
+            return "review-" + type + "-" + comparisonRows.indexOf(row);
+        }
+
+        function updateComparisonViewButtons() {
+            for(const [id,mode] of [["comparisonCardsButton","cards"],["comparisonListButton","list"],["off","off"]])
+                getComparisonElement(id).setAttribute("aria-pressed",String(comparisonView===mode));
+            getComparisonElement("comparisonFilters").inert=!comparisonActive;
+            getComparisonElement("comparisonRefresh").disabled=!comparisonActive||comparisonLoading;
+        }
+
+        function setComparisonView(view){
+            comparisonView=view;
+            comparisonActive=view!=="off";
+            updateComparisonViewButtons();
+            if(!comparisonActive){
+                getComparisonElement("comparisonResults").replaceChildren();
+                getComparisonElement("comparisonCards").hidden=true;
+                getComparisonElement("comparisonCount").textContent="";
+            }
+            renderCharacters();
+        }
+
+        function jumpToComparison(row, view) {
+            // The current publication filter, search and sort stay intact between presentations.
+            setComparisonView(view);
+            const target = document.getElementById(comparisonRowId(row, view === "cards" ? "card" : "list"));
+            if (!target) return;
+            if (view === "list") target.open = true;
+
+            target.classList.add("review-target-flash");
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+            setTimeout(() => target.classList.remove("review-target-flash"), 1800);
+        }
+
+        function createComparisonRow(row) {
+            const character = row.dm || row.player;
+            const element = document.createElement("details");
+            element.className = "comparison-row";
+            element.dataset.status = row.status;
+            element.id = comparisonRowId(row, "list");
+            const name = character.Name || "Bez mena";
+            const key = comparisonValue(character.Image);
+            const renamed = row.dm && row.player && comparisonValue(row.dm.Name) !== comparisonValue(row.player.Name)
+                ? '<span class="comparison-key">Hráči: ' + escapeHtml(row.player.Name || "—") + '</span>' : "";
+            const side = row.status === "ambiguous" ? (row.dm ? "DM · " : "Hráči · ") : "";
+            let chips = "";
+            if (row.status === "changed") {
+                const prefixes = { omitted: "Chýba: ", changed: "Rozdiel: ", playerExtra: "Navyše: " };
+                chips = row.diffs.map(diff => '<span class="comparison-chip ' + diff.kind + '">' +
+                    escapeHtml(diff.privateColumn ? "Pozor: DM_Data u hráčov" : prefixes[diff.kind] + (comparisonLabels[diff.field] || diff.field)) +
+                    '</span>').join("");
+            } else if (row.status === "dmOnly") chips = "Celá postava nie je v hráčskom CSV.";
+            else if (row.status === "playerOnly") chips = "Celá postava nie je v DM CSV.";
+            else if (row.status === "ambiguous") chips = "Skontroluj meno a identifikátor portrétu.";
+            else chips = "Bez rozdielov";
+            if (row.status !== "changed" && row.diffs.some(diff => diff.privateColumn)) {
+                chips += ' <span class="comparison-chip playerExtra">Pozor: DM_Data u hráčov</span>';
+            }
+            element.innerHTML = '<summary><span><span class="comparison-name">' + escapeHtml(side + name) +
+                '</span><span class="comparison-key">' + escapeHtml(key ? "Image: " + key : "Image: —") + '</span>' + renamed +
+                '</span><span class="comparison-status">' + escapeHtml(statusLabels[row.status]) +
+                '</span><span class="comparison-chips">' + chips + '</span></summary>';
+            element.querySelector("summary").append(copyButton(row.dm));
+            // Large descriptions and portrait previews are built only when the row is first opened.
+            element.addEventListener("toggle", () => {
+                if (!element.open || element.querySelector(".comparison-details")) return;
+                const details = document.createElement("article");
+                details.className = "comparison-details";
+                details.innerHTML = comparisonDetailMarkup(row);
+                const jumpButton = document.createElement("button");
+                jumpButton.type = "button";
+                jumpButton.className = "review-card-button comparison-jump";
+                jumpButton.textContent = "Prejsť na kartu postavy";
+                jumpButton.addEventListener("click", () => jumpToComparison(row, "cards"));
+                details.appendChild(jumpButton);
+                element.appendChild(details);
+            });
+            return element;
+        }
+
+        function renderComparison() {
+            if (!comparisonActive) return;
+            document.querySelectorAll(".Postava").forEach(card => card.remove());
+            const filters = getComparisonElement("comparisonFilters");
+            const results = getComparisonElement("comparisonResults");
+            const cards = getComparisonElement("comparisonCards");
+            const count = getComparisonElement("comparisonCount");
+            const refresh = getComparisonElement("comparisonRefresh");
+            results.replaceChildren();
+            cards.replaceChildren();
+            cards.hidden = true;
+            refresh.disabled = comparisonLoading;
+            filters.hidden = !comparisonReady || comparisonLoading || Boolean(comparisonError);
+            updateComparisonViewButtons();
+            if (comparisonLoading || comparisonError || !comparisonReady) {
+                count.textContent = "";
+                getComparisonElement("resultCount").textContent = "";
+                getComparisonElement("filterSummary").textContent = comparisonLoading ? "Porovnávam CSV..." : "Prehľad nie je dostupný";
+                const message = document.createElement("p");
+                message.className = "comparison-message" + (comparisonError ? " comparison-error" : "");
+                message.textContent = comparisonLoading ? "Načítavam a porovnávam súbory…" : comparisonError || "Čakám na údaje.";
+                results.appendChild(message);
+                return;
+            }
+            const counts = getComparisonCounts();
+            const filterDefs = [
+                ["issues", "Všetky nezrovnalosti"], ["dmOnly", "Chýba u hráčov"], ["changed", "Rozdielne údaje"],
+                ["playerOnly", "Iba u hráčov"], ["ambiguous", "Overiť zhodu"], ["same", "Zhodné"], ["all", "Všetko"]
+            ];
+            filters.replaceChildren();
+            for (const [value, label] of filterDefs) {
+                const button = document.createElement("button");
+                button.className = "comparison-filter";
+                button.type = "button";
+                button.setAttribute("aria-pressed", String(comparisonFilter === value));
+                button.innerHTML = escapeHtml(label) + '<strong>' + counts[value] + '</strong>';
+                button.addEventListener("click", () => { comparisonFilter = value; renderComparison(); });
+                filters.appendChild(button);
+            }
+            const searchTerm = getComparisonElement("searchInput").value;
+            const searchField = getComparisonElement("searchField").value;
+            const sortField = getComparisonElement("sortField").value;
+            const sortDirection = getComparisonElement("sortDirectionButton").dataset.direction;
+            const visible = comparisonRows.filter(row =>
+                (comparisonFilter === "all" || (comparisonFilter === "issues" ? row.status !== "same" : row.status === comparisonFilter)) &&
+                comparisonSearchMatches(row, searchTerm, searchField)
+            ).sort((a, b) => {
+                if (comparisonView === "list" && sortField === "OriginalOrder" && comparisonFilter === "issues") {
+                    const statusDifference = statusOrder[a.status] - statusOrder[b.status];
+                    if (statusDifference) return statusDifference;
+                }
+                if (comparisonView === "cards" && sortField === "OriginalOrder" && Boolean(a.dm) !== Boolean(b.dm)) {
+                    return a.dm ? -1 : 1;
+                }
+                return compareCharacters(a.dm || a.player, b.dm || b.player, sortField, sortDirection);
+            });
+            const warningText = comparisonWarnings.length ? " · " + comparisonWarnings.join(" · ") : "";
+            count.textContent = "Zobrazené: " + visible.length + " / " + counts[comparisonFilter] +
+                " · DM: " + (dmCsv?.rows.length ?? allCharacters.length) + " · Hráči: " + comparisonRows.filter(row => row.player).length + (searchTerm ? " · Hľadanie: " + searchTerm : "") + warningText;
+            getComparisonElement("resultCount").textContent = "Prehľad: " + visible.length + " / " + counts.all;
+            getComparisonElement("filterSummary").textContent = "Prehľad: " + counts.issues + " nezrovnalostí";
+            if (!visible.length) {
+                const message = document.createElement("p");
+                message.className = "comparison-message";
+                message.textContent = "Pre vybrané filtre sa nenašli žiadne záznamy.";
+                results.appendChild(message);
+            } else {
+                const fragment = document.createDocumentFragment();
+                if (comparisonView === "cards") {
+                    visible.forEach(row => fragment.appendChild(createNativeComparisonCard(row)));
+                    cards.appendChild(fragment);
+                    cards.hidden = false;
+                    applyOrientationStyles();
+                } else {
+                    visible.forEach(row => fragment.appendChild(createComparisonRow(row)));
+                    results.appendChild(fragment);
+                }
+            }
+        }
+
+        async function loadComparison(refreshDM = false) {
+            const request = ++comparisonRequest;
+            comparisonLoading = true;
+            comparisonReady = false;
+            comparisonError = "";
+            comparisonRows = [];
+            renderComparison();
+            try {
+                const [dm, player] = await Promise.all([
+                    refreshDM || !dmCsv ? fetchCharacterCsv([DM_CSV_URL], "DM CSV") : Promise.resolve(dmCsv),
+                    fetchCharacterCsv(PLAYER_CSV_URLS, "Hráčske CSV")
+                ]);
+                if (request !== comparisonRequest) return;
+                dmCsv = dm;
+                const order=player.fields.slice(0,player.fields.indexOf("Description")+1);
+                if(order.length && order.every(k=>publicFields.includes(k))) copyFields=order;
+                if (refreshDM || !allCharacters.length) allCharacters = dm.rows;
+                comparisonRows = comparePublication(dm.rows, player.rows, dm.fields, player.fields);
+                comparisonWarnings = [...dm.warnings, ...player.warnings];
+                comparisonReady = true;
+            } catch (error) {
+                if (request !== comparisonRequest) return;
+                comparisonError = "Porovnanie sa nepodarilo: " + error.message + " Skús Obnoviť CSV. Žiadne záznamy neboli označené za chýbajúce.";
+            } finally {
+                if (request === comparisonRequest) {
+                    comparisonLoading = false;
+                    renderCharacters();
+                }
+            }
+        }
+
+        function setupComparisonControls() {
+            for(const [id,mode] of [["comparisonCardsButton","cards"],["comparisonListButton","list"],["off","off"]])
+                getComparisonElement(id).onclick=()=>setComparisonView(mode);
+            getComparisonElement("comparisonRefresh").onclick=()=>loadComparison(true);
+        }
+
+        async function loadCharacters(){
+            try{
+                dmCsv=await fetchCharacterCsv([DM_CSV_URL],"DM CSV");
+                allCharacters=dmCsv.rows;
+            }catch(error){console.warn(error)}
+            await loadComparison();
+        }
+
+        function setupControls() {
+            document.getElementById("searchInput").addEventListener("input", renderCharacters);
+            document.getElementById("searchField").addEventListener("change", renderCharacters);
+            document.getElementById("sortField").addEventListener("change", renderCharacters);
+
+            document.getElementById("sortDirectionButton").addEventListener("click", event => {
+                const button = event.currentTarget;
+                const currentDirection = button.dataset.direction;
+                const nextDirection = currentDirection === "asc" ? "desc" : "asc";
+
+                button.dataset.direction = nextDirection;
+                button.textContent = nextDirection === "asc" ? "A → Z" : "Z → A";
+                renderCharacters();
+            });
+
+            document.getElementById("resetFiltersButton").addEventListener("click", () => {
+                document.getElementById("searchInput").value = "";
+                document.getElementById("searchField").value = "All";
+                document.getElementById("sortField").value = "OriginalOrder";
+                document.getElementById("sortDirectionButton").dataset.direction = "asc";
+                document.getElementById("sortDirectionButton").textContent = "A → Z";
+                renderCharacters();
+            });
+        }
+
+        function applyOrientationStyles() {
+            const orientation = window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
+            const contentDivs = document.querySelectorAll('.Postava, .HlavnyNadpis, .Controls');
+
+            contentDivs.forEach(contentDiv => {
+                // Remove any existing orientation-related classes
+                contentDiv.classList.remove('wide-mode', 'narrow-mode');
+
+                // Add appropriate class based on current orientation
+                if (orientation === 'landscape') {
+                    contentDiv.classList.add('wide-mode');
+                } else {
+                    contentDiv.classList.add('narrow-mode');
+                }
+            });
+
+            console.log(`Orientation: ${orientation}, Width: ${window.innerWidth}, Height: ${window.innerHeight}`);
+        }
+
+        setupControls();
+        setupComparisonControls();
+        setupSharedMusicPlayer();
+        loadCharacters();
+
+        // Add event listener for window resize to detect orientation change
+        window.addEventListener('resize', applyOrientationStyles);
+    </script>
+
+
+
+</body>
+
+</html>
